@@ -32,7 +32,7 @@
       "url": "https://github.com/cursor/plugins",
       "branch": "main",
       "path": "pstack/skills/blast-radius",
-      "audited_ref": "93b00b89ef425a9c1bac0d0b317dfc49c930ac99",
+      "audited_ref": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
       "local_changes": [
         "Replace unavailable how, why, and arena dependencies with direct history inspection, code-review routing, and a permitted local fallback.",
         "Preserve read-only assessment boundaries, isolated proof, explicit evidence gaps, and impact/likelihood/confidence separation.",
@@ -105,14 +105,14 @@
       "path": "default/agents/skills/diagnose-crash",
       "audited_ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
       "local_changes": ["Route cross-subsystem failures through workstation-health-triage.",
-        "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant."]
+        "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant.", "Keep a distro-generic description that defers Omarchy crash notifications to Omarchy's installed omarchy-diagnose-crash skill."]
     },
     "find-skills": {
       "license": {"spdx": "MIT", "path": "LICENSE", "upstream_path": "LICENSE", "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"},
       "url": "https://github.com/vercel-labs/skills",
       "branch": "main",
       "path": "skills/find-skills",
-      "audited_ref": "435076e78988e1e6ec40d00b0b1d76bdbbc5419a",
+      "audited_ref": "97dc068369c333513f644050f39315cb745d73d4",
       "preserve_paths": ["SKILL.md", "references/usage-and-context.md"],
       "local_changes": [
         "Keep target-client installation and reload boundaries, including Codex-native routing, and source-first quality review instead of popularity-led recommendations.",
@@ -124,7 +124,7 @@
       "url": "https://github.com/anthropics/skills",
       "branch": "main",
       "path": "skills/frontend-design",
-      "audited_ref": "2235be7c60b551f5de82ade908fd3816455afcda",
+      "audited_ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "preserve_paths": [
         "SKILL.md"
       ],
