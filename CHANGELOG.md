@@ -17,6 +17,18 @@ All notable changes to this hard-fork collection are documented here.
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
 
+### Changed
+
+- Upgrade the Archify fork to upstream 3.3.5 (`694919b8`), adding ERD, class,
+  tree, timeline, and waterfall diagrams, Story playback and video, Code
+  Analysis, PR change diagrams, and one-page Explainers. Archify is now
+  Apache-2.0 with its historical MIT grants; the fork ships `LICENSE`, `NOTICE`,
+  and `LICENSE-MIT` and lists the newly bundled Code Analysis dependencies in its
+  third-party notices. The description stays narrow, deliveries make no update
+  check and add no update notice to pages unless explicitly enabled, the pinned
+  GitHub Pages update manifest is kept, and agents ask before writing an
+  explainer mode line to global rules files or publishing with `pr attach`.
+
 ### Fixed
 
 - Give agent-created worktrees and clones an owner, release condition and cleanup

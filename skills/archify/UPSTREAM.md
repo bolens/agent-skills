@@ -8,24 +8,23 @@ Tracked branch: `main`
 
 Original path: `archify`
 
-Last audited reference: `06dd052602dd9a369e4d034e24faef0917b5a60c`
+Last audited reference: `694919b8b402137380e97b4f65f0f9ae244cf622`
 
-Upstream license: [MIT](LICENSE)
+Upstream license: [Apache-2.0 AND MIT](LICENSE)
 
-License source: [archify/LICENSE](https://github.com/tt-a1i/archify/blob/06dd052602dd9a369e4d034e24faef0917b5a60c/archify/LICENSE)
+License source: [archify/LICENSE](https://github.com/tt-a1i/archify/blob/694919b8b402137380e97b4f65f0f9ae244cf622/archify/LICENSE)
 
 Preserve during imports: `licenses`
 
 Local changes to retain:
 - Keep the fast-uri security override at 3.1.9 or a later audited release.
 - Preserve the original error as cause when preview directory watching fails.
-- Retain bundled dependency licenses, third-party attribution additions, and artifact/brand licensing guidance.
-- Keep notice mutation tests independent of the pinned Simple Icons version.
-- Retain parse5 8.0.1 or a later audited release for HTML test parsing; its entities 8 dependency requires Node 20.19 or newer, within the documented Node 22 test harness.
-- Keep brand concurrency test responses static and gallery path checks free of identity replacements.
-- Keep the concise task description with architecture, workflow, sequence, data-flow, lifecycle, repository-evidence, and Mermaid routing.
-- Keep one bounded diagnostic escalation after stalled authoring repairs, and load port-spread detail from the authoring reference. Preserve the port-spread assertions against that linked reference and retain delivery checks.
-- Run update discovery only for relevant maintenance or explicit requests; keep notice protocol in a conditional reference and route imports through hard-fork review. Retain all notification assertions against the linked reference and check that it ships. Give the two acknowledgement-ordering fixtures their existing child timeout budget so a 25ms scheduling delay does not race the generic 50ms network timeout.
+- Retain upstream LICENSE, NOTICE, and LICENSE-MIT, bundled dependency licenses, third-party attribution additions, modification notices in changed files, and artifact/brand licensing guidance.
+- Keep upstream test assertions intact in the test adapter: substitute the fork's Simple Icons and update-manifest pins with exact counts so notice mutation tests still mutate, rebind embedded notices and their recorded digests, and isolate Git configuration.
+- Keep the concise task description with architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline, waterfall, repository-evidence, and Mermaid routing; do not adopt proactive explainer routing.
+- Keep the pinned GitHub Pages update manifest in skill-release.json and scripts/update-contract.mjs instead of archify.si.
+- Run update checks only for explicit discovery or maintenance: deliveries skip the check unless ARCHIFY_DELIVERY_UPDATE_CHECK=1, add no page notice unless ARCHIFY_DELIVERY_UPDATE_NOTICE_PAGE=1, and route imports through hard-fork review. Run upstream notice assertions with both opt-ins and keep the fork default tests.
+- Never write an explainer mode line to global agent rules files without explicit user confirmation of the file and line; run pr attach as a dry run before publishing and disclose Code Analysis network use.
 
 Updates are audited and merged manually. This fork does not track or represent upstream releases.
 
