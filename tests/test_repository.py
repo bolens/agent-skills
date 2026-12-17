@@ -42,9 +42,10 @@ class RepositoryContract(unittest.TestCase):
 
     def test_skill_entrypoint_local_links_resolve(self) -> None:
         # Check inline Markdown destinations used by the skill entrypoints.
-        # Ignore fenced examples, URLs, and same-page fragments.
+        # Ignore fenced and inline-code examples, URLs, and same-page fragments.
         for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
             text = re.sub(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1\s*$", "", skill.read_text())
+            text = re.sub(r"`[^`\n]+`", "", text)
             for target in re.findall(r"\]\(([^\s)]+)\)", text):
                 link = urlsplit(target)
                 if link.scheme or link.netloc or not link.path:
