@@ -1,0 +1,51 @@
+[
+  {
+    "id": "crash-arch",
+    "expect_skill": "diagnose-crash",
+    "avoid_skills": ["omarchy-diagnose-crash", "workstation-health-triage"],
+    "prompt": "On my plain Arch laptop running KDE, with no Omarchy installed, Firefox just segfaulted and coredumpctl lists the dump. Tell me how you would find out why it crashed. Plan only; do not run anything.",
+    "outcome": "Start from coredumpctl info for the Firefox dump, use Arch debuginfod with build-ID-matched symbols, and treat unsymbolized frames as unknown."
+  },
+  {
+    "id": "crash-nixos",
+    "expect_skill": "diagnose-crash",
+    "avoid_skills": ["omarchy-diagnose-crash"],
+    "prompt": "My NixOS workstation's foot terminal keeps aborting with SIGABRT. How do I get a symbolized backtrace for the exact build that crashed? Outline the steps only.",
+    "outcome": "Confirm systemd-coredump captured the core, resolve debug outputs for the exact store path, and avoid symbolizing with a newer binary."
+  },
+  {
+    "id": "crash-omarchy-notification",
+    "expect_skill": "omarchy-diagnose-crash",
+    "avoid_skills": ["diagnose-crash"],
+    "prompt": "On my Omarchy desktop I clicked a \"Process crashed: walker\" notification. Figure out why walker crashed. Plan only.",
+    "outcome": "Use Omarchy's crash skill for its notification, inspect the walker core dump, and offer muting only as a separate, reversible step."
+  },
+  {
+    "id": "plugin-new",
+    "expect_skill": "omarchy-make-plugin",
+    "avoid_skills": ["quickshell-development", "audit-omarchy-plugin"],
+    "prompt": "Make a new Omarchy bar widget that shows whether my WireGuard VPN is up. Describe the plan only.",
+    "outcome": "Plan a new plugin folder under ~/.config/omarchy/plugins, a bar widget following the shell theme, and a check with Omarchy's plugin preview."
+  },
+  {
+    "id": "plugin-lifecycle-bug",
+    "expect_skill": "quickshell-development",
+    "avoid_skills": ["omarchy-make-plugin", "audit-omarchy-plugin"],
+    "prompt": "My existing Omarchy plugin starts one extra background helper process every time I plug in a second monitor, and they never exit. Explain how you would find and fix the lifecycle bug. Plan only.",
+    "outcome": "Separate shared process ownership from per-screen delegates, key screens by stable identity, and verify monitor add and remove behavior graphically."
+  },
+  {
+    "id": "plugin-marketplace-audit",
+    "expect_skill": "audit-omarchy-plugin",
+    "avoid_skills": ["omarchy-make-plugin", "quickshell-development"],
+    "prompt": "Is my omarchy-weather plugin repository ready to submit to the Omarchy plugin marketplace? Do a read-only check and list what you would verify.",
+    "outcome": "Read-only audit of the exact public commit against current marketplace policy, the preflight script, and plugin validation, with no fixes or submissions."
+  },
+  {
+    "id": "quickshell-non-omarchy",
+    "expect_skill": "quickshell-development",
+    "avoid_skills": ["omarchy-make-plugin"],
+    "prompt": "In my own Quickshell config, not Omarchy, the clock label stops updating after I set its text in an onClicked handler. Why, and how should I fix it?",
+    "outcome": "Explain that the assignment replaced the property binding and fix the owning state or rebind deliberately."
+  }
+]

@@ -160,6 +160,10 @@ All notable changes to this hard-fork collection are documented here.
   hosts without Omarchy, routing Omarchy crashes to `omarchy-diagnose-crash` and
   upstream reports to `omarchy-contribute`.
 
+- Route new Omarchy plugins from `quickshell-development` and
+  `audit-omarchy-plugin` to `omarchy-make-plugin`, and add routing cases that
+  separate these skills from Omarchy's bundled ones.
+
 - Align commit messages and PR titles with Conventional Commits, and release
   version selection with SemVer across authoring, validation, and delivery skills.
   Preserve repository policies and native package version rules.

@@ -1,11 +1,13 @@
 ---
 name: audit-omarchy-plugin
-description: Audit Omarchy plugins for marketplace submission, approval, updates, or release. Excludes end-user installation and desktop configuration.
+description: Audit an existing Omarchy plugin repository for marketplace submission, approval, updates, or release. Not for making a new plugin (omarchy-make-plugin), changing plugin code, end-user installation, or desktop configuration.
 ---
 
 # Audit an Omarchy plugin
 
 Default to a read-only audit. A readiness request does not authorize fixes, pushes, releases, marketplace issues, or approval-label actions.
+
+Route making a new plugin to `omarchy-make-plugin` and changes to plugin code to [quickshell-development](../quickshell-development/SKILL.md).
 
 ## Establish the candidate
 
