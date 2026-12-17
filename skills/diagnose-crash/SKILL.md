@@ -1,15 +1,18 @@
 ---
 name: diagnose-crash
 description: >
-  Diagnose why a program crashed on this machine, from a systemd-coredump core dump.
-  Use when a process has segfaulted, aborted, or otherwise dumped core, when asked
-  why an application crashed or disappeared, or when a "Process crashed:" desktop
-  notification is acted on. Triggers: crash, segfault, SIGSEGV, SIGABRT, core dump,
-  coredumpctl, "why did X crash", "X keeps crashing", backtrace symbolization.
-  Covers reporting a confirmed Omarchy bug upstream — see reporting.md.
+  Diagnose why a program crashed from a systemd-coredump core dump on a Linux host
+  without Omarchy, such as Arch, CachyOS, or NixOS. Use when a process segfaulted,
+  aborted, or dumped core, or when asked why an application crashed or disappeared.
+  Triggers: segfault, SIGSEGV, SIGABRT, core dump, coredumpctl, "why did X crash",
+  backtrace symbolization. On Omarchy, including its "Process crashed:"
+  notifications, use omarchy-diagnose-crash instead.
 ---
 
 # Diagnosing a Crash
+
+On an Omarchy desktop, use `omarchy-diagnose-crash` when it is installed; it owns
+Omarchy's crash notifications and upstream reporting.
 
 If crashes span multiple applications or occur alongside service, mount, resource, graphics, or session failures, use `workstation-health-triage` to collect the broader context before narrowing back to a specific core dump.
 
@@ -136,5 +139,6 @@ _Trigger > Toggle > Crash Capture_.
 
 Most application crashes are upstream bugs in those applications, not Omarchy's
 doing. In the minority of cases where the cause really does sit within Omarchy's
-sphere of control, read [`reporting.md`](reporting.md) before offering to file
-anything.
+sphere of control, follow the omarchy-contribute skill
+(`$OMARCHY_PATH/default/agents/skills/omarchy-contribute/SKILL.md`) before
+offering to file anything.

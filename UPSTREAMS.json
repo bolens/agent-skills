@@ -100,12 +100,13 @@
     },
     "diagnose-crash": {
       "license": {"spdx": "MIT", "path": "LICENSE", "upstream_path": "LICENSE", "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2"},
-      "url": "https://github.com/basecamp/omarchy",
+      "url": "https://github.com/omacom/omarchy",
       "branch": "quattro",
-      "path": "default/agents/skills/diagnose-crash",
-      "audited_ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
+      "path": "default/agents/skills/omarchy-diagnose-crash",
+      "audited_ref": "30694528d22ddc208be02c415ebd46fa92e79996",
       "local_changes": ["Route cross-subsystem failures through workstation-health-triage.",
-        "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant."]
+        "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant.",
+        "Scope the description to hosts without Omarchy and route Omarchy crashes and notifications to omarchy-diagnose-crash."]
     },
     "find-skills": {
       "license": {"spdx": "MIT", "path": "LICENSE", "upstream_path": "LICENSE", "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"},

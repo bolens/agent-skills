@@ -24,7 +24,8 @@ of the material.
 | Source and copied scope | Terms and retained copies |
 | --- | --- |
 | [Caveman](https://github.com/JuliusBrussee/caveman/blob/3b74643f4d910f496babd4e634b1ba7168816f14/LICENSING.md), eight `skills/` subtrees | MIT, with a full `LICENSE` in each skill. The upstream scope note is preserved. The BSL engine, runtime modules, and binaries are not included in these forks. |
-| [Omarchy](https://github.com/basecamp/omarchy/blob/d3d23fdddef846ebb98b52122a6ece66211c0daf/LICENSE), `omarchy` and `diagnose-crash` | MIT, with David Heinemeier Hansson's notice in each skill's `LICENSE`. |
+| [Omarchy](https://github.com/basecamp/omarchy/blob/d3d23fdddef846ebb98b52122a6ece66211c0daf/LICENSE), `omarchy` | MIT, with David Heinemeier Hansson's notice in `skills/omarchy/LICENSE`. |
+| [Omarchy](https://github.com/omacom/omarchy/blob/30694528d22ddc208be02c415ebd46fa92e79996/LICENSE), `diagnose-crash` | MIT, with David Heinemeier Hansson's notice in `skills/diagnose-crash/LICENSE`. |
 | [Vercel Skills](https://github.com/vercel-labs/skills/blob/435076e78988e1e6ec40d00b0b1d76bdbbc5419a/LICENSE), `find-skills` | MIT, retained in `skills/find-skills/LICENSE`. The CLI and its dependency bundle are not copied, so its dependency notice list does not describe this fork. |
 | [Web Quality Skills](https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/LICENSE), four skill subtrees | MIT, with Addy Osmani's notice already retained in each skill's `LICENSE`. |
 | [Archify](https://github.com/tt-a1i/archify/blob/06dd052602dd9a369e4d034e24faef0917b5a60c/archify/LICENSE), `archify/` | MIT for Archify code, retaining both tt-a1i and Cocoon AI copyright notices. Bundled material has separate terms in [its third-party notices](skills/archify/THIRD_PARTY_NOTICES.md). |

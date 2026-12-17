@@ -156,6 +156,10 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Changed
 
+- Import Omarchy `quattro` at `30694528d` into `diagnose-crash` and scope it to
+  hosts without Omarchy, routing Omarchy crashes to `omarchy-diagnose-crash` and
+  upstream reports to `omarchy-contribute`.
+
 - Align commit messages and PR titles with Conventional Commits, and release
   version selection with SemVer across authoring, validation, and delivery skills.
   Preserve repository policies and native package version rules.
