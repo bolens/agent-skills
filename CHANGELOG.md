@@ -4,6 +4,13 @@ All notable changes to this hard-fork collection are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Run all CI in Woodpecker. Move the Archify WebM/site suite, the development
+  environment check, macOS installation and the weekly upstream audit off GitHub
+  Actions, and drop the hosted native-status join. GitHub keeps Dependabot, the
+  Spec Kit updater and auto-assignment.
+
 ### Added
 
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
