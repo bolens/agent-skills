@@ -39,6 +39,20 @@ git worktree lock --reason "owner: TASK; holds source for EVIDENCE; release afte
 When the condition is met, unlock and remove the worktree. Do not keep a lock
 because its reason sounds important; check whether the condition still holds.
 
+## Never leave work only on a local branch
+
+A commit that exists only on a local branch has one copy and no record of its
+purpose. Before a task ends, every branch it created is one of:
+
+- merged, then deleted with [branch cleanup](branch-cleanup.md);
+- pushed with an open PR (a draft PR when the work is unfinished) that states
+  what remains;
+- abandoned: archived under a non-branch ref such as `refs/archive/branches/NAME`
+  and deleted, with the reason in the handoff.
+
+Do not leave unpushed branches for a later task to rediscover. If pushing is
+not authorized, report each local-only branch, its tip and what remains.
+
 ## Ending before the merge
 
 When the endpoint is an open PR or a pushed branch, the worktree stays until
