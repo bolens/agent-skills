@@ -1,6 +1,6 @@
 ---
 name: arch-linux
-description: Configure and troubleshoot installed Arch Linux systems, including package selection, configuration ownership, systemd services, and desktop integration. Use for Arch system administration outside package authoring or upgrade recovery; use CachyOS or Omarchy guidance only for their installed components.
+description: "Configure and troubleshoot installed Arch Linux systems: packages, configuration ownership, systemd, and desktop integration. Not for PKGBUILD authoring or upgrade recovery."
 ---
 
 # Arch Linux system work

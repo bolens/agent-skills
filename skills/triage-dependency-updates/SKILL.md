@@ -1,6 +1,6 @@
 ---
 name: triage-dependency-updates
-description: Review, plan, and safely implement dependency updates across Node, Python, Go, Rust, Docker images, GitHub Actions, and system/configuration repositories. Use when the user asks to assess Renovate or Dependabot changes, upgrade packages or images, audit stale dependencies, resolve update conflicts, or batch dependency maintenance by compatibility and supply-chain risk.
+description: "Review and safely apply dependency updates, including Dependabot or Renovate PRs, packages, images, and CI actions, batched by compatibility and supply-chain risk."
 ---
 
 # Triage Dependency Updates

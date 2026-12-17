@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Design or compare a specific module boundary, interface, dependency seam, or refactor. Use when the user wants concrete architecture options for a known design problem. For a broad repository audit that discovers and ranks architectural problems, use improve-codebase-architecture instead.
+description: "Design or compare options for one module boundary, interface, dependency seam, or refactor. For a broad ranked architecture audit, use improve-codebase-architecture."
 ---
 
 # Codebase Design

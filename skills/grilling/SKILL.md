@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Stress-test a plan, design, decision, or idea through focused questions and evidence. Use when the user asks to be grilled, challenged, interviewed, or wants assumptions and trade-offs examined before implementation.
+description: "Stress-test a plan, design, or decision with focused questions and evidence. Use when asked to be grilled or challenged, or to examine assumptions before building."
 ---
 
 # Grill a Decision

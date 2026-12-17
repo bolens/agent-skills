@@ -1,6 +1,6 @@
 ---
 name: quickshell-development
-description: Implement and debug Quickshell/QML shell components and Omarchy plugins, including reactive state, process ownership, IPC, monitor lifecycle, and graphical behavior. Use for shell code development, not ordinary desktop configuration or a read-only marketplace audit.
+description: "Implement and debug Quickshell/QML shell components and Omarchy plugins: reactive state, processes, IPC, and monitors. Not for desktop configuration or marketplace audits."
 ---
 
 # Quickshell development

@@ -1,6 +1,6 @@
 ---
 name: changelog-maintainer
-description: Audit, write, and maintain project changelogs and release history. Use when creating release entries, cleaning historical changelogs, deciding whether a change belongs in a changelog, or adding checks that keep changelog prose concise and reader-facing.
+description: "Write, audit, and maintain changelogs and release history: new entries, cleanup, deciding what belongs, and checks that keep entries concise and reader-facing."
 ---
 
 # Changelog Maintainer

@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Develop a feature or bug fix through a practical red-green-refactor loop using the repository's native test tooling. Use when the user requests test-first development, red-green-refactor, regression tests, integration tests, or wants behavior established before implementation.
+description: "Build a feature or fix test-first through a red-green-refactor loop with the repository's native test tooling. Use when asked for TDD, regression tests, or tests before code."
 ---
 
 # Test-Driven Development
