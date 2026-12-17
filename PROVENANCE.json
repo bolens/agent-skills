@@ -937,13 +937,14 @@
       "hard_fork": true,
       "origin": {
         "type": "git",
-        "url": "https://github.com/basecamp/omarchy",
+        "url": "https://github.com/omacom/omarchy",
         "branch": "quattro",
         "path": "default/agents/skills/omarchy",
-        "ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
+        "ref": "55b6d956f026d864a6781c9beb9ad25cecf51be4",
         "local_changes": [
           "Keep desktop-session.md and its workstation health and config-drift routing.",
-          "Scope desktop triggers to identified Omarchy-owned configuration, preserve other distributions and source-development exclusion, and carry existing reset authorization forward."
+          "Scope desktop triggers to identified Omarchy-owned configuration, preserve other distributions and source-development exclusion, and carry existing reset authorization forward.",
+          "Describe the session as the systemd user session in the architecture table and desktop-session.md; env.d files remain under ~/.config/uwsm/."
         ],
         "license": {
           "spdx": "MIT",
