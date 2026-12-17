@@ -156,6 +156,11 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Changed
 
+- Import Omarchy's crash skill at `55b6d956f` into `diagnose-crash`, which now tracks
+  `omacom/omarchy` `omarchy-diagnose-crash`. Route confirmed Omarchy bugs to
+  `omarchy-contribute` instead of the removed `reporting.md`, and scope the
+  description to Linux hosts generally so it is distinct from Omarchy's own skill.
+
 - Align commit messages and PR titles with Conventional Commits, and release
   version selection with SemVer across authoring, validation, and delivery skills.
   Preserve repository policies and native package version rules.
