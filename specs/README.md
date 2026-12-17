@@ -46,4 +46,4 @@ The 2026-09-06 legacy extension adds [all 62 skill capabilities](006-retrospecti
 
 - [016: Evaluate agent workflows](016-evaluate-agent-workflows/spec.md)
 
-- [017: Consumer device firmware](017-consumer-device-firmware/spec.md)
+- [018: Consumer device firmware](018-consumer-device-firmware/spec.md)
