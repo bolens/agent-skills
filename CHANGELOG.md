@@ -12,6 +12,10 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Fixed
 
+- Route new Omarchy shell plugin authoring to Omarchy's `omarchy-make-plugin`
+  skill. Narrow `audit-omarchy-plugin` to existing-plugin marketplace audits and
+  `quickshell-development` to changing and debugging existing shell code.
+
 - Coordinate concurrent skill installs with JSON receipts, preserve existing links
   on replacement failure, and handle POSIX catalog aliases. Keep task handoffs
   and shared browser workloads under one coordinator.
