@@ -12,6 +12,11 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Fixed
 
+- Give agent-created worktrees and clones an owner, release condition and cleanup
+  step: deferred cleanup when a task ends at an open PR, lock reasons with release
+  conditions, a pre-work sweep of earlier leftovers, archive refs before removal,
+  and removal of empty wrapper directories.
+
 - Coordinate concurrent skill installs with JSON receipts, preserve existing links
   on replacement failure, and handle POSIX catalog aliases. Keep task handoffs
   and shared browser workloads under one coordinator.
