@@ -6,11 +6,17 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Re-entry guidance for stale work in Git freshness, adapted from tstack's
+  catch-up without its implicit close and force-push authority.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
 
 ### Fixed
+
+- Shorten 27 skill descriptions so routing text fits Claude Code's listing
+  budget, and point Omarchy crash notifications to `omarchy-diagnose-crash`.
 
 - Coordinate concurrent skill installs with JSON receipts, preserve existing links
   on replacement failure, and handle POSIX catalog aliases. Keep task handoffs
