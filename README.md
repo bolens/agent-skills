@@ -44,6 +44,7 @@ specialized workflows.
 | Prepare portable release packages and lean installations | [release-packaging](skills/release-packaging/SKILL.md) |
 | Maintain Arch packages, desktop components, and media utilities | [arch-package-maintenance](skills/arch-package-maintenance/SKILL.md), [quickshell-development](skills/quickshell-development/SKILL.md), [media-preservation](skills/media-preservation/SKILL.md) |
 | Configure Arch, CachyOS, NixOS, or an installed Omarchy desktop | [arch-linux](skills/arch-linux/SKILL.md), [cachyos](skills/cachyos/SKILL.md), [nixos](skills/nixos/SKILL.md), [omarchy](skills/omarchy/SKILL.md) |
+| Develop on jailbroken devices or analyze consumer firmware safely | [consumer-device-firmware](skills/consumer-device-firmware/SKILL.md) |
 
 ## How the skills work together
 

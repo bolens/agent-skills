@@ -45,3 +45,5 @@ The 2026-09-06 legacy extension adds [all 62 skill capabilities](006-retrospecti
 - [015: Internationalization and standards guidance](015-internationalization-guidance/spec.md)
 
 - [016: Evaluate agent workflows](016-evaluate-agent-workflows/spec.md)
+
+- [017: Consumer device firmware](017-consumer-device-firmware/spec.md)
