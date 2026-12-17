@@ -836,6 +836,24 @@
       }
     },
     {
+      "name": "klipper-printer-config",
+      "hard_fork": true,
+      "origin": {
+        "type": "local-original",
+        "ref": "local://codex/skills/klipper-printer-config",
+        "imported_from": "${CODEX_HOME:-$HOME/.codex}/skills/klipper-printer-config"
+      },
+      "install_targets": [
+        "${CODEX_HOME:-$HOME/.codex}/skills/klipper-printer-config",
+        "${AGENTS_HOME:-$HOME/.agents}/skills/klipper-printer-config",
+        "${CLAUDE_HOME:-$HOME/.claude}/skills/klipper-printer-config"
+      ],
+      "optional_install_targets": {
+        "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/klipper-printer-config",
+        "hermes": "${HERMES_HOME:-$HOME/.hermes}/skills/klipper-printer-config"
+      }
+    },
+    {
       "name": "managed-config-drift",
       "hard_fork": true,
       "origin": {

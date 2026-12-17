@@ -6,6 +6,10 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Add Klipper printer configuration guidance for live-versus-backup comparison,
+  hardware-safe edits, calibration evidence, and staged restores with an explicit
+  authority ladder for physical printer actions.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
