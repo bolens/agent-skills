@@ -1,0 +1,62 @@
+# Development environment: native `devenv test` on Linux and a build-only check
+# of the devcontainer Dockerfile (unprivileged kaniko, dry-run, no credentials).
+# Formerly the hosted "Development environment" workflow. The workflow runs on
+# every PR so its status can be required; the heavy steps run only when the
+# environment, scripts or tests change. macOS `devenv test` parity waits for
+# Nix on mac01, as in the other fleet repositories.
+labels:
+  platform: linux/amd64
+  backend: docker
+clone:
+  git:
+    image: docker.io/woodpeckerci/plugin-git@sha256:9802cb7852dcf31f9c5c1d1ddeadfb9002d4fae85751f7b6a792eedb267bcc59
+    settings:
+      depth: 0
+      partial: false
+when:
+  - event: [pull_request, manual, cron]
+  - event: push
+    branch: main
+steps:
+  - name: select
+    image: docker.io/nixos/nix:2.36.0@sha256:746280551ddc1c72177d1a597c05eacac86dfaa18d5d649bf86411278bcd5470
+    commands:
+      - echo "Environment steps run for $CI_PIPELINE_EVENT; on PRs only when selected paths change."
+
+  - name: devenv-test
+    image: docker.io/nixos/nix:2.36.0@sha256:746280551ddc1c72177d1a597c05eacac86dfaa18d5d649bf86411278bcd5470
+    when: &environment-selected
+      - event: pull_request
+        path:
+          include:
+            - 'devenv.*'
+            - '.devcontainer/**'
+            - '.woodpecker/devenv.yml'
+            - 'Makefile'
+            - 'requirements-dev.txt'
+            - 'scripts/**'
+            - 'tests/**'
+      - event: [push, manual, cron]
+    environment:
+      CI: 'true'
+      NIX_CONFIG: |-
+        experimental-features = nix-command flakes
+        sandbox = false
+        build-users-group = nixbld
+        max-jobs = 1
+        cores = 2
+        extra-substituters = https://devenv.cachix.org
+        extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
+    commands:
+      - git config --global --add safe.directory "$CI_WORKSPACE"
+      - nix run --accept-flake-config github:cachix/devenv/b904dcb51fe48c30db250038241507f60752f222 -- test
+
+  - name: devcontainer-image
+    image: docker.io/woodpeckerci/plugin-kaniko:2.3.5@sha256:a481d1dbf661af90b6781735438a35c7b03a9d20510a8b4e5aa16166ea609e0b
+    when: *environment-selected
+    settings:
+      dockerfile: .devcontainer/Dockerfile
+      context: .devcontainer
+      registry: ghcr.io
+      repo: bolens/agent-skills
+      dry-run: true

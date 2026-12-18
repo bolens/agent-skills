@@ -4,6 +4,13 @@ All notable changes to this hard-fork collection are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Run all CI in Woodpecker. Move the Archify WebM/site suite, the development
+  environment check, macOS installation and the weekly upstream audit off GitHub
+  Actions, and drop the hosted native-status join. GitHub keeps Dependabot, the
+  Spec Kit updater and auto-assignment.
+
 ### Added
 
 - Re-entry guidance for stale work in Git freshness, adapted from tstack's
@@ -17,6 +24,12 @@ All notable changes to this hard-fork collection are documented here.
 
 - Shorten 27 skill descriptions so routing text fits Claude Code's listing
   budget, and point Omarchy crash notifications to `omarchy-diagnose-crash`.
+
+- Give agent-created worktrees and clones an owner, release condition and cleanup
+  step: deferred cleanup when a task ends at an open PR, lock reasons with release
+  conditions, a pre-work sweep of earlier leftovers, archive refs before removal,
+  and removal of empty wrapper directories. Require every task branch to end merged,
+  pushed with a PR stating what remains, or archived and deleted.
 
 - Coordinate concurrent skill installs with JSON receipts, preserve existing links
   on replacement failure, and handle POSIX catalog aliases. Keep task handoffs

@@ -1,0 +1,37 @@
+# Skill installation and metadata parsing on a real macOS filesystem (APFS,
+# case-insensitive). Formerly the hosted "Native macOS skill installation" job.
+# Runs on mac01 (Intel, platform=darwin/amd64, local backend) with Python from
+# the Command Line Tools and the dev requirements in a venv inside the
+# temporary workspace. PRs run it only when installation code, its tests or
+# this file change, so unrelated PRs never wait on the on-demand VM; main
+# pushes, manual runs and the weekly cron always run it.
+labels:
+  platform: darwin/amd64
+  backend: local
+when:
+  - event: pull_request
+    path:
+      include:
+        - 'scripts/link-installed.py'
+        - 'scripts/skill_metadata.py'
+        - 'tests/test_client_installation.py'
+        - 'tests/test_skill_metadata.py'
+        - 'requirements-dev.txt'
+        - 'Makefile'
+        - '.woodpecker/macos.yml'
+  - event: [manual, cron]
+  - event: push
+    branch: main
+steps:
+  - name: installation
+    image: bash
+    environment:
+      # Apple's Command Line Tools Python caches bytecode under
+      # ~/Library/Caches; the tests point HOME at an empty directory and
+      # require it to stay empty.
+      PYTHONDONTWRITEBYTECODE: '1'
+    commands:
+      - python3 --version
+      - python3 -m venv .ci-venv
+      - .ci-venv/bin/python3 -m pip install --disable-pip-version-check -q -r requirements-dev.txt
+      - env PATH="$CI_WORKSPACE/.ci-venv/bin:/usr/bin:/bin:/usr/sbin:/sbin" make test-installation
