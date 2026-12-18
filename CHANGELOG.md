@@ -24,6 +24,10 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Fixed
 
+- Route new Omarchy shell plugin authoring to Omarchy's `omarchy-make-plugin`
+  skill. Narrow `audit-omarchy-plugin` to existing-plugin marketplace audits and
+  `quickshell-development` to changing and debugging existing shell code.
+
 - Give agent-created worktrees and clones an owner, release condition and cleanup
   step: deferred cleanup when a task ends at an open PR, lock reasons with release
   conditions, a pre-work sweep of earlier leftovers, archive refs before removal,
