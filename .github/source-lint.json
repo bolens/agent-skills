@@ -10,7 +10,13 @@
   "exclude": [
     "skills/archify/vendor/*",
     "skills/archify/generated/*",
-    "skills/archify/renderers/shared/generated-validators.mjs"
+    "skills/archify/renderers/shared/generated-validators.mjs",
+    "skills/archify/modules/code-analysis/vendor/*",
+    "skills/archify/modules/code-analysis/overlay/vendor/*",
+    "skills/archify/modules/code-analysis/test/fixtures/*",
+    "skills/archify/explainer/vendor/*",
+    "skills/archify/story/vendor/*",
+    "skills/archify/modules/code-analysis/extract/py/analyze.mjs"
   ],
-  "notes": "Complements native repository checks. Managed Spec Kit files retain their dedicated integrity gate; imported snapshots and generated/native-checked surfaces are scoped separately. Generated AJV validators are verified by the native generator/tests."
+  "notes": "Complements native repository checks. Managed Spec Kit files retain their dedicated integrity gate; imported snapshots and generated/native-checked surfaces are scoped separately. Generated AJV validators are verified by the native generator/tests. Archify's third-party bundles (vendor directories, the Pyright-derived Python parser bundle) and deliberately invalid analysis fixtures are excluded as imported snapshots."
 }
