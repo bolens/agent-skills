@@ -16,6 +16,15 @@ All notable changes to this hard-fork collection are documented here.
 - Re-entry guidance for stale work in Git freshness, adapted from tstack's
   catch-up without its implicit close and force-push authority.
 
+- Add Klipper printer configuration guidance for live-versus-backup comparison,
+  hardware-safe edits, calibration evidence, and staged restores with an explicit
+  authority ladder for physical printer actions.
+
+- Add consumer-device-firmware for jailbroken device work and read-only firmware
+  research: exact model and firmware gating, preserved stock boot and recovery
+  paths, backups before writes, staged opt-in startup, labeled on-device
+  evidence, and per-step approval for flash and boot writes.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
