@@ -1,6 +1,6 @@
 ---
 name: git-hygiene
-description: Coordinate Git writes across agents or worktrees. Use for mixed staged changes, branch freshness, scoped commits, integration, or post-merge cleanup.
+description: Coordinate Git writes across agents or worktrees. Use for mixed staged changes, branch freshness, scoped commits, integration, or worktree and post-merge cleanup.
 ---
 
 # Git hygiene for concurrent agents
@@ -40,6 +40,8 @@ Prefer a distinct branch and worktree for each independent writer. Select a veri
 ```sh
 git worktree add -b task/api-change ../repo-api-change VERIFIED_BASE_SHA
 ```
+
+Follow [worktree lifecycle](references/worktree-lifecycle.md) for placement, retention, deferred cleanup after a pending merge, and sweeping earlier leftovers. Every checkout an agent creates needs an owner, a release condition, and a cleanup step. Prefer linked worktrees over second clones.
 
 Run every worker command in its assigned worktree. Never force checkout of a branch used by another worktree. A new worktree contains committed state, so transfer required uncommitted dependencies deliberately through reviewed commits or a scoped patch that includes needed new files.
 
@@ -81,6 +83,6 @@ Use [resolving-merge-conflicts](../resolving-merge-conflicts/SKILL.md) for an ow
 
 At feature completion, including local-only endpoints, use [temporary evidence cleanup](references/evidence-cleanup.md) to remove task-owned scratch evidence and screenshot directories. Carry exact paths and retention needs across handoffs. Preserve deliverables and evidence still needed for review or diagnosis, and report removed or retained artifacts.
 
-Report integrated revisions, checks for that state, remaining changes and their owners, and retained worktrees or branches. After a verified merge, use [branch cleanup](references/branch-cleanup.md) to remove completed local feature branches, related remote branches, and temporary worktrees within existing authority. Include older leftovers for the completed feature; for a requested repository cleanup, apply the same checks to each older candidate. Do not equate a closed PR with a merge or a clean worktree with integrated commits.
+Report integrated revisions, checks for that state, remaining changes and their owners, and retained worktrees or branches with each one's release condition. A task that ends at an open PR still owns its worktree: push everything, remove scratch output, and report the worktree for removal after the merge. Before starting new work in a repository, sweep worktrees that earlier tasks left behind, using the [worktree lifecycle](references/worktree-lifecycle.md) checks. After a verified merge, use [branch cleanup](references/branch-cleanup.md) to remove completed local feature branches, related remote branches, and temporary worktrees within existing authority. Include older leftovers for the completed feature; for a requested repository cleanup, apply the same checks to each older candidate. Do not equate a closed PR with a merge or a clean worktree with integrated commits.
 
-Before removing a task-created worktree, confirm its owner has finished, no processes depend on it, tracked and untracked work is preserved, and its commits are integrated or deliberately retained elsewhere. Inspect ignored outputs for anything valuable. Remove only that worktree using Git without force. Never run fleet-wide pruning, delete another task's branch, or remove active worktrees as incidental cleanup.
+Before removing a task-created worktree, confirm its owner has finished, no processes depend on it, tracked and untracked work is preserved, and its commits are integrated or deliberately retained elsewhere. Inspect ignored outputs for anything valuable. Remove only that worktree using Git without force. Never run fleet-wide pruning, delete another task's branch, or remove active worktrees as incidental cleanup. The pre-work sweep of one repository's completed leftovers is deliberate cleanup with per-worktree evidence, not pruning.
