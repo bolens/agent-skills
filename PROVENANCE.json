@@ -510,6 +510,24 @@
       }
     },
     {
+      "name": "consumer-device-firmware",
+      "hard_fork": true,
+      "origin": {
+        "type": "local-original",
+        "ref": "local://codex/skills/consumer-device-firmware",
+        "imported_from": "${CODEX_HOME:-$HOME/.codex}/skills/consumer-device-firmware"
+      },
+      "install_targets": [
+        "${CODEX_HOME:-$HOME/.codex}/skills/consumer-device-firmware",
+        "${AGENTS_HOME:-$HOME/.agents}/skills/consumer-device-firmware",
+        "${CLAUDE_HOME:-$HOME/.claude}/skills/consumer-device-firmware"
+      ],
+      "optional_install_targets": {
+        "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/consumer-device-firmware",
+        "hermes": "${HERMES_HOME:-$HOME/.hermes}/skills/consumer-device-firmware"
+      }
+    },
+    {
       "name": "core-web-vitals",
       "hard_fork": true,
       "origin": {
