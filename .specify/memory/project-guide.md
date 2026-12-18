@@ -18,7 +18,7 @@ evidence. It is project-owned guidance, not an upstream-managed template.
 | `PROVENANCE.json` and `skills/*/UPSTREAM.md` | Generated provenance and installation contracts |
 | `scripts/link-installed.py` | Checks or applies client-home symlinks |
 | `scripts/validate.py`, `scripts/check-portability.py`, and `tests/` | Automated repository evidence |
-| `Makefile`, `.github/workflows/ci.yml`, and `.github/workflows/source-lint.yml` | Local gates, selected Archify suites, and separate shared lint/security checks |
+| `Makefile` and `.woodpecker/` | Local gates, selected Archify suites, and separate shared lint/security checks |
 | `specs/` | Feature contracts, decisions, tasks, and verification history |
 | `docs/audits/` | Dated external-source assessments and evidence limits; not a substitute for a feature contract |
 
