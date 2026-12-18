@@ -49,10 +49,13 @@ steps:
       ARCHIFY_CHROME_NO_SANDBOX: '1'
     commands:
       - apt-get update
-      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core
+      # Code Analysis needs Go (1.18+) and Cargo/rustc (1.71+), which hosted runners preinstall.
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core golang-go rustc cargo
       - node --version
       - python3 --version
       - chromium --version
+      - go version
+      - cargo --version
       - test -x "$ARCHIFY_CHROME"
       - make test-archify
 
