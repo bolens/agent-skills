@@ -1,11 +1,11 @@
 ---
 name: quickshell-development
-description: Implement and debug Quickshell/QML shell components and Omarchy plugins, including reactive state, process ownership, IPC, monitor lifecycle, and graphical behavior. Use for shell code development, not ordinary desktop configuration or a read-only marketplace audit.
+description: Change and debug existing Quickshell/QML shell components and Omarchy plugin repositories, including reactive state, process ownership, IPC, monitor lifecycle, and graphical behavior. Not for scaffolding a new Omarchy plugin, desktop configuration, or a read-only marketplace audit.
 ---
 
 # Quickshell development
 
-Fit the component into the existing shell's ownership and lifecycle. Read repository instructions, plugin entry points, host integration, settings schema, and supported Quickshell/Qt versions before choosing APIs. Check installed types and version-matched official documentation rather than copying examples from another release.
+Fit the component into the existing shell's ownership and lifecycle. To make a new Omarchy shell plugin (bar widget, popup, or panel under `~/.config/omarchy/plugins/`), use Omarchy's installed `omarchy-make-plugin` skill instead; return here when an existing plugin or shell component needs lifecycle, state, or helper-process work beyond that skill's conventions. Read repository instructions, plugin entry points, host integration, settings schema, and supported Quickshell/Qt versions before choosing APIs. Check installed types and version-matched official documentation rather than copying examples from another release.
 
 ## Model ownership and state
 
