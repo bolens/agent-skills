@@ -13,6 +13,11 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Add consumer-device-firmware for jailbroken device work and read-only firmware
+  research: exact model and firmware gating, preserved stock boot and recovery
+  paths, backups before writes, staged opt-in startup, labeled on-device
+  evidence, and per-step approval for flash and boot writes.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
