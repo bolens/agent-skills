@@ -1,3 +1,7 @@
+# Full Archify harness and the serialized WebM/site integration, with real
+# Chromium. The workflow runs on every PR so its status can be required; the
+# heavy steps run only when Archify, its runner or its provenance changes.
+# Every main push, manual run and the weekly cron run the full fork.
 labels:
   platform: linux/amd64
   backend: docker
@@ -13,27 +17,31 @@ clone:
       partial: false
 
 when:
-  - event: pull_request
-    path:
-      include:
-        - 'skills/archify/**'
-        - 'scripts/test_archify.py'
-        - 'tests/test_archify_runner.py'
-        - 'UPSTREAMS.json'
-        - 'PROVENANCE.json'
-        - 'Makefile'
-        - '.github/workflows/ci.yml'
-        - '.woodpecker/archify.yml'
-        - 'scripts/wait-for-woodpecker.py'
-        - 'tests/test_woodpecker_handoff.py'
-        - 'tests/test_woodpecker_archify_selection.py'
+  - event: [pull_request, manual, cron]
   - event: push
     branch: main
-  - event: manual
 
 steps:
+  - name: select
+    image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    commands:
+      - echo "Archify steps run for $CI_PIPELINE_EVENT; on PRs only when selected paths change."
+
   - name: verify
     image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    when: &archify-selected
+      - event: pull_request
+        path:
+          include:
+            - 'skills/archify/**'
+            - 'scripts/test_archify.py'
+            - 'tests/test_archify_runner.py'
+            - 'tests/test_woodpecker_archify_selection.py'
+            - 'UPSTREAMS.json'
+            - 'PROVENANCE.json'
+            - 'Makefile'
+            - '.woodpecker/archify.yml'
+      - event: [push, manual, cron]
     environment:
       DEBIAN_FRONTEND: noninteractive
       ARCHIFY_CHROME: /usr/bin/chromium
@@ -46,3 +54,18 @@ steps:
       - chromium --version
       - test -x "$ARCHIFY_CHROME"
       - make test-archify
+
+  # Formerly the hosted "Archify WebM and site integration" job.
+  - name: browser-integration
+    image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    when: *archify-selected
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      ARCHIFY_CHROME: /usr/bin/chromium
+      ARCHIFY_CHROME_NO_SANDBOX: '1'
+    commands:
+      - apt-get update
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium ffmpeg fonts-liberation fonts-dejavu-core
+      - chromium --version
+      - ffmpeg -hide_banner -version
+      - make test-archify ARCHIFY_TEST_ARGS=--browser
