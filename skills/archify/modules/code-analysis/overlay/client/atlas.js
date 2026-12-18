@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 (function () {
   var source = document.getElementById('bauify-atlas-data');
   if (!source) return;
@@ -579,7 +581,7 @@
     if (h.type === 'file') { var q0 = pt(geo.ang[h.index], geo.R - 2, F[h.index][1]), q1 = pt(geo.ang[h.index], geo.R + geo.tick + 2, F[h.index][1]); ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.stroke(); }
     if (h.type === 'module') {
       ctx.lineWidth = 7; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(geo.cx, geo.cy, focusRadius(geo.arc, h.index), geo.span[h.index][0], geo.span[h.index][1]); ctx.stroke();
-      var a = mid(h.index), deg = (a * 180 / Math.PI + 360) % 360, flip = deg > 90 && deg < 270, p = pt(a, geo.label, h.index);
+      a = mid(h.index); var deg = (a * 180 / Math.PI + 360) % 360, flip = deg > 90 && deg < 270, p = pt(a, geo.label, h.index);
       ctx.globalAlpha = 1; ctx.font = LABEL_FONT; ctx.textBaseline = 'middle'; ctx.fillStyle = t.text;
       ctx.translate(p[0], p[1]); ctx.rotate(flip ? a + Math.PI : a); ctx.textAlign = flip ? 'right' : 'left';
       ctx.fillText(shortLabel(M[h.index].label), 0, 0);

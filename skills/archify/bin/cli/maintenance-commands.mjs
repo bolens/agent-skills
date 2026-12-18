@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -459,7 +461,7 @@ async function commandMigrate(args) {
   const candidatePath = path.join(stagingDirectory, 'candidate.workflow.json');
   const artifactPath = path.join(stagingDirectory, 'migration-check.html');
   const destinationBytes = Buffer.from(serializeMigratedWorkflow(migration.document));
-  let candidateBinding = null;
+  let candidateBinding;
   let previousDestinationBinding = null;
   let preserveRecoveryDirectory = false;
   const fileBindingRuntime = {

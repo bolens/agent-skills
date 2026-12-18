@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -23,7 +25,7 @@ function readLocaleData(file) {
   try {
     return JSON.parse(fs.readFileSync(fileURLToPath(new URL(file, LOCALES_DIR)), 'utf8'));
   } catch (error) {
-    throw new Error(`Archify locale data ${JSON.stringify(file)} could not be loaded: ${error.message}`);
+    throw new Error(`Archify locale data ${JSON.stringify(file)} could not be loaded: ${error.message}`, { cause: error });
   }
 }
 

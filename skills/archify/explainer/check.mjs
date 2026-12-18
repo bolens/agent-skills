@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -2183,7 +2185,7 @@ export function checkExplainerHtml(html, {
     }
     if (isExplainerHtml(child.html)) {issue('native-family',`Nested explainers are not native diagrams: ${id}.`,'Use an existing Archify native diagram type.',ids.get(id),'diagram');continue;}
     if (checkNative) {
-      let receipt = null;
+      let receipt;
       try {
         receipt = checkNativeChild(child.html, {
           file: `<explainer:${id}>`, artifact: { sha256: child.sha256, bytes: child.bytes },

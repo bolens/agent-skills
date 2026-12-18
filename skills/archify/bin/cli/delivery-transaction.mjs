@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -700,7 +702,7 @@ function commitDeliveryPair({
                 target: item.target,
               });
             }
-            throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`);
+            throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`, { cause: cause });
           }
         } catch (error) {
           if (error.deliveryOwnershipCode === 'delivery/ownership-lost') throw error;
@@ -718,7 +720,7 @@ function commitDeliveryPair({
               })
               : { status: 'different' };
             if (current.status !== 'match') {
-              throw new Error(`a changed target claimant prevents restoring the previous file (${current.reason?.code || 'unknown target state'})`);
+              throw new Error(`a changed target claimant prevents restoring the previous file (${current.reason?.code || 'unknown target state'})`, { cause: cause });
             }
             const removed = quarantineRemoveRegularFileBinding(item.candidateBinding, item.target, {
               subject: 'published-delivery-target',
@@ -732,12 +734,12 @@ function commitDeliveryPair({
                   target: item.target,
                 });
               }
-              throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`);
+              throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`, { cause: cause });
             }
           }
           assertDeliveryOwnership(ownership, `restore the previous ${item.label}`, { pending: 'identity' });
           if (item.backupVerified !== true) {
-            throw new Error('the backup entry was never verified as the previous delivery file');
+            throw new Error('the backup entry was never verified as the previous delivery file', { cause: cause });
           }
           const currentBackup = verifyRegularFileBinding(item.previousBinding, {
             filePath: item.backup,
@@ -746,13 +748,13 @@ function commitDeliveryPair({
           if (currentBackup.status !== 'match') {
             item.backupVerified = false;
             retainedBackups.delete(item);
-            throw new Error('the previous delivery backup identity changed');
+            throw new Error('the previous delivery backup identity changed', { cause: cause });
           }
           try {
             fs.linkSync(item.backup, item.target);
           } catch (error) {
             if (error?.code === 'EEXIST') {
-              throw new Error('a new target claimant prevents restoring the previous file');
+              throw new Error('a new target claimant prevents restoring the previous file', { cause: error });
             }
             throw error;
           }
@@ -762,7 +764,7 @@ function commitDeliveryPair({
               expectedLinks: 2,
             });
             if (restored.status !== 'match') {
-              throw new Error('the restored delivery target identity could not be verified');
+              throw new Error('the restored delivery target identity could not be verified', { cause: cause });
             }
           }
           const retired = quarantineRemoveRegularFileBinding(
@@ -771,7 +773,7 @@ function commitDeliveryPair({
             { subject: 'previous-delivery-target', expectedLinks: 2 },
           );
           if (retired.status !== 'removed') {
-            throw new Error(`the restored delivery backup could not be retired safely (${retired.reason?.code || 'unknown target state'})`);
+            throw new Error(`the restored delivery backup could not be retired safely (${retired.reason?.code || 'unknown target state'})`, { cause: cause });
           }
           item.backupPresent = false;
           const restoredFinal = verifyRegularFileBinding(item.previousBinding, {
@@ -779,7 +781,7 @@ function commitDeliveryPair({
             expectedLinks: 1,
           });
           if (restoredFinal.status !== 'match') {
-            throw new Error('the restored delivery target link count could not be verified');
+            throw new Error('the restored delivery target link count could not be verified', { cause: cause });
           }
           retainedBackups.delete(item);
         } catch (error) {

@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -39,7 +41,7 @@ export function registerStagedEvidence(ownership, finalPath) {
   try {
     stat = fs.lstatSync(stagedPath, { bigint: true });
   } catch (error) {
-    throw new Error(`visual-check could not inspect staged evidence "${stagedPath}": ${error.message}`);
+    throw new Error(`visual-check could not inspect staged evidence "${stagedPath}": ${error.message}`, { cause: error });
   }
   if (!stat.isFile() || stat.isSymbolicLink() || stat.ino === 0n) {
     throw new Error(`visual-check staged evidence is not a uniquely owned regular file: "${stagedPath}".`);

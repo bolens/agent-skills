@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // AI optimization tasks (lib/task.mjs), their evidence check (lib/evidence.mjs)
 // and the `task` command. Fixtures: test/fixtures/py-tasks (source) and
 // test/fixtures/tasks (the generated contract examples for the page).
@@ -180,8 +182,8 @@ test('evidence: paths from a task file never leave the analysis root', (t) => {
 test('evidence: a UTF-8 BOM captured without it by Python still verifies', (t) => {
   const { dir, findings, facts } = fixtureRun(t);
   const task = buildTask({ findings, facts, ids: [byCode(findings, 'coupling/import-cycle').id] });
-  edit(dir, 'app/a.py', (s) => `﻿${s}`);
-  edit(dir, 'app/b.py', (s) => `﻿${s}`);
+  edit(dir, 'app/a.py', (s) => `\uFEFF${s}`);
+  edit(dir, 'app/b.py', (s) => `\uFEFF${s}`);
   assert.equal(verifyTask(task, dir).evidence.status, 'valid');
 });
 

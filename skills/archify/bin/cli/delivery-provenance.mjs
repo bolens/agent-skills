@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -248,10 +250,10 @@ function writeCapturedDeliveryProvenance(file, value, {
     if (backupPresent) {
       try {
         if (!backupVerified) {
-          throw new Error('the backup entry was never verified as the previous provenance');
+          throw new Error('the backup entry was never verified as the previous provenance', { cause: cause });
         }
         if (pathEntryExists(capture.commitPath)) {
-          throw new Error('a new target claimant prevents restoring the previous provenance');
+          throw new Error('a new target claimant prevents restoring the previous provenance', { cause: cause });
         }
         const currentBackup = verifyRegularFileBinding(previousBinding, {
           filePath: backup,
@@ -259,7 +261,7 @@ function writeCapturedDeliveryProvenance(file, value, {
         });
         if (currentBackup.status !== 'match') {
           backupVerified = false;
-          throw new Error('the previous provenance backup identity changed');
+          throw new Error('the previous provenance backup identity changed', { cause: cause });
         }
         fs.linkSync(backup, capture.commitPath);
         for (const target of [backup, capture.commitPath]) {
@@ -268,7 +270,7 @@ function writeCapturedDeliveryProvenance(file, value, {
             expectedLinks: 2,
           });
           if (restored.status !== 'match') {
-            throw new Error('the restored provenance identity could not be verified');
+            throw new Error('the restored provenance identity could not be verified', { cause: cause });
           }
         }
         const retiredBackup = quarantineRemoveRegularFileBinding(
@@ -285,7 +287,7 @@ function writeCapturedDeliveryProvenance(file, value, {
           expectedLinks: 1,
         });
         if (restoredFinal.status !== 'match') {
-          throw new Error('the restored provenance link count could not be verified');
+          throw new Error('the restored provenance link count could not be verified', { cause: cause });
         }
       } catch (error) {
         rollbackErrors.push(`previous provenance restore failed (${error.message})`);

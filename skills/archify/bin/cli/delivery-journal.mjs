@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import path from 'node:path';
 import { artifactIdentity } from './runtime.mjs';
@@ -257,9 +259,9 @@ function writeDeliveryProvenance(file, value, { beforeReplace, fileBindingRuntim
     if (backupPresent) {
       try {
         if (!backupVerified) {
-          throw new Error('the backup entry was never verified as the previous journal');
+          throw new Error('the backup entry was never verified as the previous journal', { cause: cause });
         }
-        if (pathEntryExists(file)) throw new Error('a new journal claimant prevents restoring the previous journal');
+        if (pathEntryExists(file)) throw new Error('a new journal claimant prevents restoring the previous journal', { cause: cause });
         const previous = verifyRegularFileBinding(previousCapture.binding, {
           filePath: backup,
           expectedLinks: 1,
@@ -272,7 +274,7 @@ function writeDeliveryProvenance(file, value, { beforeReplace, fileBindingRuntim
           fs.linkSync(backup, file);
         } catch (error) {
           if (error?.code === 'EEXIST') {
-            throw new Error('a new journal claimant prevents restoring the previous journal');
+            throw new Error('a new journal claimant prevents restoring the previous journal', { cause: error });
           }
           throw error;
         }

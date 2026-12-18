@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // Consume comments and CDATA as whole tokens, including any tag-like prose.
 // A quote opens a quoted attribute value only right after '='; a quote in
 // an unquoted value (for example data-note=it's) is literal text.
@@ -138,7 +140,7 @@ const RESERVED_CUSTOM_ELEMENT_NAMES = new Set([
   'annotation-xml', 'color-profile', 'font-face', 'font-face-src',
   'font-face-uri', 'font-face-format', 'font-face-name', 'missing-glyph',
 ]);
-const CUSTOM_ELEMENT_CHARS = /^[a-z][-.0-9_a-z\u00b7\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u037d\u037f-\u1fff\u200c\u200d\u203f\u2040\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\u{10000}-\u{effff}]+$/u;
+const CUSTOM_ELEMENT_CHARS = /^[a-z](?:[-.0-9_a-z\u00b7\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u037d\u037f-\u1fff\u203f\u2040\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\u{10000}-\u{effff}]|\u200c|\u200d)+$/u;
 const isValidCustomElementName = tag => tag.includes('-') && !RESERVED_CUSTOM_ELEMENT_NAMES.has(tag) && CUSTOM_ELEMENT_CHARS.test(tag);
 export const isShadowHostTag = tag => SHADOW_HOST_TAGS.has(tag) || isValidCustomElementName(tag);
 const HEAD_ONLY_TAGS = new Set([

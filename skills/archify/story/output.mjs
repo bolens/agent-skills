@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -219,7 +221,7 @@ export function publishStorySvgOutputs(files, guard, render, {
         const output = original.get(record.requestedPath);
         verifyStorySvgOutput(withOutputTarget(output.snapshot, record), svgLabel);
         const removed = rollbackStoryOutput(record);
-        if (removed.status !== 'removed') throw new Error('Output was not removed: ' + record.file);
+        if (removed.status !== 'removed') throw new Error('Output was not removed: ' + record.file, { cause: error });
         const vacant = vacantStorySvgOutput(output.snapshot, svgLabel);
         const restored = output.content && writeStoryOutput(record.requestedPath, output.content.buffer,
           () => guard(record.requestedPath), {
@@ -229,7 +231,7 @@ export function publishStorySvgOutputs(files, guard, render, {
         output.expected = restored
           ? withOutputTarget(vacant, { ...restored, mode: output.snapshot.target.mode })
           : vacant;
-        if (removed.release) throw new Error('Could not release output during restore: ' + record.file);
+        if (removed.release) throw new Error('Could not release output during restore: ' + record.file, { cause: error });
       } catch (failure) {
         failures.push(failure.message);
       }

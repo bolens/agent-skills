@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 globalThis.StoryContainer=(()=>{
   const text=value=>new TextEncoder().encode(value),zeros=count=>new Uint8Array(count);
   const concat=parts=>{const out=new Uint8Array(parts.reduce((sum,part)=>sum+part.length,0));let at=0;for(const part of parts){out.set(part,at);at+=part.length;}return out;};
@@ -81,7 +83,7 @@ globalThis.StoryContainer=(()=>{
       const references=box('dinf',full('dref',0,0,u32(1),full('url ',0,1)));
       return box('trak',tkhd,edits,box('mdia',mdhd,handler,box('minf',info,references,sampleTable(records,entry,durations,offsets))));
     }
-    const descriptor=(tag,data)=>{let size=data.length,parts=[size&127];while(size>>=7)parts.unshift((size&127)|128);return join(number(tag,1),new Uint8Array(parts),data);};
+    const descriptor=(tag,data)=>{let size=data.length,parts=[size&127];while((size>>=7))parts.unshift((size&127)|128);return join(number(tag,1),new Uint8Array(parts),data);};
     async function finish(){
       if(video.length!==frames||!video[0]?.key||!avc||(withAudio&&(!audio.length||!aac))){
         throw Error(withAudio?'The encoder did not produce complete video and audio tracks.':'The encoder did not produce a complete video track.');

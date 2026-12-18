@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // Single-line node text fitting, shared by every renderer.
 //
 // Node text (`label`, `sublabel`, `tag`) renders as one <text> element with
@@ -48,7 +50,7 @@ export function availableNodeTextWidth(width) {
   return width - nodeTextFit.horizontalPadding;
 }
 
-const ZERO_WIDTH_OR_MARK_RE = /[\u200B-\u200F\u2060\uFE00-\uFE0F\uFEFF]|\p{Mark}/u;
+const ZERO_WIDTH_OR_MARK_RE = /[\u200B-\u200F\u2060\uFEFF]|[\uFE00-\uFE0F]|\p{Mark}/u;
 const NARROW_ASCII_RE = /[ \t:.,;!'|()[\]{}\-/·]/u;
 
 // Lower bound on rendered proportional/CJK text advance so Showcase header

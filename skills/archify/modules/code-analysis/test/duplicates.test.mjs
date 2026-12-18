@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // C6 contracts: real detection is opt-in via ARCHIFY_TEST_JSCPD. Executable
 // doubles below inject process/report failures; they are not clone detectors.
 import assert from 'node:assert/strict';
@@ -210,6 +212,7 @@ process.exit(result.status ?? 1);
     // Clean up even when the product regresses or a diagnostic assertion fails.
     if (!childPid && fs.existsSync(pidFile)) childPid = Number(fs.readFileSync(pidFile, 'utf8'));
     if (Number.isSafeInteger(childPid) && childPid > 0 && childPid !== process.pid) {
+      // eslint-disable-next-line no-unsafe-finally -- a failed cleanup kill must not be swallowed
       try { process.kill(childPid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
     }
   }

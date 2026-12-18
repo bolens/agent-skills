@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -456,7 +458,7 @@ function edgePathData(body) {
   for (let match = edgeTag.exec(body); match; match = edgeTag.exec(body)) {
     const attributes = match[2] + match[3];
     if (/data-change="removed"/.test(attributes)) continue;
-    let d = null;
+    let d;
     if (match[1] === 'path') d = (attributes.match(/\bd="([^"]*)"/) || [])[1] || null;
     else {
       const groupEnd = body.indexOf('</g>', match.index);

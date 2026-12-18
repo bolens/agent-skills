@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -324,7 +326,7 @@ function commitComparePair({
               target: item.capture.commitPath,
             });
           }
-          throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`);
+          throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`, { cause: cause });
         }
       } catch (error) {
         rollbackErrors.push(`${item.label}: remove failed (${error.message})`);
@@ -340,7 +342,7 @@ function commitComparePair({
             })
             : { status: 'different' };
           if (current.status !== 'match') {
-            throw new Error(`a changed target claimant prevents restoring the previous file (${current.reason?.code || 'unknown target state'})`);
+            throw new Error(`a changed target claimant prevents restoring the previous file (${current.reason?.code || 'unknown target state'})`, { cause: cause });
           }
           const removed = quarantineRemoveRegularFileBinding(
             item.candidateBinding,
@@ -357,11 +359,11 @@ function commitComparePair({
                 target: item.capture.commitPath,
               });
             }
-            throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`);
+            throw new Error(`the committed target could not be removed safely (${removed.reason?.code || 'unknown target state'})`, { cause: cause });
           }
         }
         if (item.backupVerified !== true) {
-          throw new Error('the backup entry was never verified as the previous file');
+          throw new Error('the backup entry was never verified as the previous file', { cause: cause });
         }
         const currentBackup = verifyRegularFileBinding(item.previousBinding, {
           filePath: item.backup,
@@ -369,7 +371,7 @@ function commitComparePair({
         });
         if (currentBackup.status !== 'match') {
           item.backupVerified = false;
-          throw new Error('the recoverable backup was replaced before rollback');
+          throw new Error('the recoverable backup was replaced before rollback', { cause: cause });
         }
         // Publish the previous file without clobbering a claimant that appears
         // after the absence check. The backup remains the recovery source until
@@ -381,7 +383,7 @@ function commitComparePair({
             expectedLinks: 2,
           });
           if (restored.status !== 'match') {
-            throw new Error('the restored target identity could not be verified');
+            throw new Error('the restored target identity could not be verified', { cause: cause });
           }
         }
         const retired = quarantineRemoveRegularFileBinding(
@@ -390,7 +392,7 @@ function commitComparePair({
           { subject: 'previous-compare-target', expectedLinks: 2 },
         );
         if (retired.status !== 'removed') {
-          throw new Error(`the restored backup could not be retired safely (${retired.reason?.code || 'unknown target state'})`);
+          throw new Error(`the restored backup could not be retired safely (${retired.reason?.code || 'unknown target state'})`, { cause: cause });
         }
         item.backupPresent = false;
         const finalized = verifyRegularFileBinding(item.previousBinding, {
@@ -398,7 +400,7 @@ function commitComparePair({
           expectedLinks: 1,
         });
         if (finalized.status !== 'match') {
-          throw new Error('the restored target changed before rollback finalized');
+          throw new Error('the restored target changed before rollback finalized', { cause: cause });
         }
       } catch (error) {
         rollbackErrors.push(`${item.label}: restore failed (${error.message})`);

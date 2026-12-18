@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // Interactive Code Analysis entry:
 //   Without IR, a standalone workbench starts analysis on page load.
 //   With IR, Archify delivers the authored diagram and waits for a click.
@@ -147,7 +149,7 @@ async function createAnalysisSession({ root, ir, out, options, irBytes, doc, loc
         lines.length > 12 ? `  … ${lines.length - 12} more` : null,
         `Repair the IR, then check with:`,
         `  node ${path.relative(process.cwd(), archify)} validate architecture ${path.relative(process.cwd(), ir)} --quality ${quality}${evidenceArgs.length ? ` --repo-root ${evidenceArgs[1]}` : ''} --json`,
-      ].filter(Boolean).join('\n'));
+      ].filter(Boolean).join('\n'), { cause: error });
     } finally {
       fs.rmSync(deliveryInput, { force: true });
     }

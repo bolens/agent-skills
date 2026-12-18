@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // evaluate: coupling/cycle (Tarjan) and coupling/hub on hand-built graphs.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -186,7 +188,7 @@ test('hub: a graph below the thresholds yields no findings without reading edges
   const graph = graphOf([['a', 'b']]);
   const config = {};
   assert.deepEqual(runHub({ graph, config }), []);
-  Object.defineProperty(graph, 'edges', { get() { assert.fail('No hubs need edge evidence'); } });
+  Object.defineProperty(graph, 'edges', { get() { return assert.fail('No hubs need edge evidence'); } });
   assert.deepEqual(runHub({ graph, config }), []);
 });
 

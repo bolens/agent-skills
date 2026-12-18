@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 // UI text only. Finding ids, source, rule messages and task evidence stay canonical.
 export function analysisLocale(value) { return value === 'zh-CN' ? 'zh-CN' : 'en'; }
 export function messagesFor(value) { return analysisLocale(value) === 'zh-CN' ? ZH_CN : {}; }
@@ -113,7 +115,6 @@ const ZH_CN = {
   "New in code · declared in diagram": "新观察到 · 图上已声明",
   "New in code · undeclared in diagram": "新观察到 · 图上未声明",
   "Not observed at head": "候选提交中未观察到",
-  "Inconclusive": "证据不足",
   "adapter-changed": "分析适配器变化",
   "unverified-edge-evidence": "依赖证据未核实",
   "affected-parse-errors": "相关文件解析失败",
@@ -200,7 +201,6 @@ const ZH_CN = {
   "Open finding details in Classic view": "在经典视图中查看发现详情",
   "No line-level source evidence was recorded for this finding.": "这项发现没有记录行级源码证据。",
   "The excerpt highlights line {line}, where nesting is deepest. The function starts at line {start}.": "摘录高亮嵌套最深处（第 {line} 行）。函数从第 {start} 行开始。",
-  "Repository": "代码仓库",
   "Offline snapshot": "离线快照",
   "Built from the analysis snapshot; not yet compared with the current working tree.": "基于本次分析快照构建，尚未与当前工作树核对。",
   "Configured layer checks did not run": "已配置跨层规则，但本轮未运行该检查",
@@ -230,8 +230,6 @@ const ZH_CN = {
   "No checks ran": "未运行检查",
   "{count} errors": "{count} 项错误级",
   "File cycles": "文件导入环",
-  "Module cycles": "模块循环",
-  "Boundary violations": "跨层违规",
   "Not configured": "未配置",
   "Not checked": "未检查",
   "Analysis scope": "分析范围",
@@ -328,14 +326,12 @@ const ZH_CN = {
   "branch": "分枝",
   "Imports nothing in-tree.": "不导入仓库内的其他模块。",
   "Other modules import {n} of its {files}; those imports are drawn as bright threads.": "其他模块导入了它{files}中的 {n} 个，这些导入以亮线画出。",
-  "No other module imports it.": "没有其他模块导入它。",
   "Drag to turn the model, scroll to zoom, double-click to reset. Click a blossom for its file, a label for its module, or a finding below.": "拖动旋转模型，滚轮缩放，双击复位。点击一簇花查看文件，点击标签查看模块，或点击下方的发现。",
   "{n} modules form one dependency cycle, so dependency layers do not order them. Height there is the number of branches from where the cycle meets the tree; the branches and threads are still their real dependencies.": "{n} 个模块构成一个依赖循环，依赖层级无法给它们排序。这部分的高度是从循环接入树的位置起数的分枝数；分枝和细线仍是它们真实的依赖。",
   "{n} module cycles, so dependency layers do not order them. Height there is the number of branches from where a cycle meets the tree; the branches and threads are still their real dependencies.": "共有 {n} 个模块循环，依赖层级无法给它们排序。这部分的高度是从循环接入树的位置起数的分枝数；分枝和细线仍是它们真实的依赖。",
   "Same data as the Atlas": "与整仓星图同一份数据",
   "Every file, function and finding of the run is in the model.": "本次分析的每个文件、函数和发现都在模型中。",
   "The model does not account for every item of the run.": "模型没有覆盖本次分析的全部内容。",
-  "Files": "文件",
   "Functions": "函数",
   "File dependencies": "文件依赖",
   "No captured dependencies for the selected file": "所选文件暂无已捕获的依赖",

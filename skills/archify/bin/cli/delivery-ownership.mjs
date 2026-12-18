@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import fs from 'node:fs';
 import path from 'node:path';
 import { artifactIdentity } from './runtime.mjs';
@@ -103,8 +105,6 @@ function assertOwnedDeliveryLock(state, ownedLock, operation, { verifyReceipt = 
         ...(typeof lock?.receiptId === 'string' ? { observedReceiptId: lock.receiptId } : {}),
       });
     }
-  } catch (error) {
-    throw error;
   } finally {
     releaseRegularFileBinding(captured.binding);
   }

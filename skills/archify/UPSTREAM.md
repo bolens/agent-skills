@@ -18,7 +18,7 @@ Preserve during imports: `licenses`
 
 Local changes to retain:
 - Keep the fast-uri security override at 3.1.9 or a later audited release.
-- Preserve the original error as cause when preview directory watching fails.
+- Preserve the original error as cause when preview directory watching fails, and attach causes to the CLI, delivery, story, locale and analysis rethrows that the shared source lint flags; keep the other lint fixes (dropped dead initializers, the earlier of duplicate zh-CN keys, split regex classes, explicit BOM escapes) behavior-preserving and marked in each changed file.
 - Retain upstream LICENSE, NOTICE, and LICENSE-MIT, bundled dependency licenses, third-party attribution additions, modification notices in changed files, and artifact/brand licensing guidance.
 - Keep upstream test assertions intact in the test adapter: substitute the fork's Simple Icons and update-manifest pins with exact counts so notice mutation tests still mutate, rebind embedded notices and their recorded digests, and isolate Git configuration.
 - Keep the concise task description with architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline, waterfall, repository-evidence, and Mermaid routing; do not adopt proactive explainer routing.

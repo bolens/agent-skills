@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-17): lint-clean source
+// (error causes, unused initializers, duplicate keys, regex classes).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, renderDefinitions, textUnits } from '../shared/utils.mjs';
@@ -459,7 +461,7 @@ export function compileWaterfall(wf, {
         continue;
       }
       for (const ch of segment) {
-        if (/[\u200B-\u200F\u2060\uFE00-\uFE0F\uFEFF]|\p{Mark}/u.test(ch)) continue;
+        if (/[\u200B-\u200F\u2060\uFEFF]|[\uFE00-\uFE0F]|\p{Mark}/u.test(ch)) continue;
         em += (textUnits(ch) === 2 ? 1 : 0.6) + letterSpacingEm;
       }
     }
@@ -479,7 +481,7 @@ export function compileWaterfall(wf, {
         continue;
       }
       for (const ch of segment) {
-        if (/[\u200B-\u200F\u2060\uFE00-\uFE0F\uFEFF]|\p{Mn}|\p{Me}/u.test(ch)) continue;
+        if (/[\u200B-\u200F\u2060\uFEFF]|[\uFE00-\uFE0F]|\p{Mn}|\p{Me}/u.test(ch)) continue;
         if (/\p{Mc}/u.test(ch)) em += 0.55 + letterSpacingEm;
         else if (textUnits(ch) === 2) em += 1.04 + letterSpacingEm;
         else if (/^[\x20-\x7e]$/u.test(ch)) em += 0.6 + letterSpacingEm;
