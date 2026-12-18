@@ -13,7 +13,7 @@ when:
   - event: pull_request
   - event: push
     branch: main
-  - event: manual
+  - event: [manual, cron]
 
 steps:
   - name: verify

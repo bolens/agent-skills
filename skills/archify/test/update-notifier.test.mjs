@@ -1924,7 +1924,7 @@ test('a trusted cache prefix switched after validation cannot redirect later wri
   ));
 });
 
-test('concurrent checks use one writer and leave a valid cache', async (t) => {
+test('concurrent checks use one writer and leave a valid cache', { timeout: parentCheckTimeoutMs }, async (t) => {
   const testFixture = fixture();
   t.after(() => fs.rmSync(testFixture.root, { recursive: true, force: true }));
   let releaseFetch;
@@ -1935,9 +1935,11 @@ test('concurrent checks use one writer and leave a valid cache', async (t) => {
     return new Promise((resolve) => { releaseFetch = resolve; });
   };
 
-  const firstCheck = checkForUpdate(options(testFixture, fetchImpl));
+  // The held fetch must outlast the overlapping check on a loaded runner.
+  const watchdog = { timeoutMs: childCheckTimeoutMs };
+  const firstCheck = checkForUpdate(options(testFixture, fetchImpl, watchdog));
   await started;
-  const overlapping = await checkForUpdate(options(testFixture, fetchImpl));
+  const overlapping = await checkForUpdate(options(testFixture, fetchImpl, watchdog));
   assert.deepEqual(overlapping, { status: 'silent', reason: 'check-in-progress' });
 
   releaseFetch(response(remoteRelease()));

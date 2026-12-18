@@ -56,22 +56,16 @@ and resolve actionable feedback, including review nits. For substantive changes,
 use the [independent review workflow](skills/code-review/references/independent-reviews.md)
 when reviewers are available and permitted.
 
-The Woodpecker `portable` pipeline runs the portable gate and client-loader
-checks. The `validate` job in
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) requires the exact trusted
-native result on PRs, main pushes, and manual main runs, and requires the selected
-Archify and native macOS jobs to succeed. Its weekly schedule still executes
-the portable gate on GitHub to retain periodic environment coverage until a
-reviewed native schedule replaces it. The separate
-native `repository` lane runs the same language lint and workflow-security policy
-as the disabled hosted Source lint workflow retained in source for rollback. Verify
-current host protection settings as well as the committed workflows; YAML alone
-does not establish which status names the host requires.
-The native-status join retries transient HTTPS disconnects within its existing
-deadline. Each retry reads a fresh combined status and history pair. Native
-failures, invalid identities, authentication errors and malformed responses still
-fail the gate.
-Require applicable GitHub and Woodpecker checks on the current PR head. New commits or a base refresh
+All CI runs in Woodpecker; the [README](README.md#woodpecker-validation) maps
+each workflow. Branch protection requires `ci/woodpecker/pr/portable`,
+`repository`, `archify` and `devenv`, which start on every PR. The `archify`
+and `devenv` workflows skip their heavy steps when their selected paths are
+untouched, so a green status there can mean "not selected". The `macos`
+workflow is not required because it only starts for installation-path PRs; when
+it runs, treat its result as blocking. Verify current host protection settings
+as well as the committed workflows; YAML alone does not establish which status
+names the host requires.
+Require applicable Woodpecker checks on the current PR head. New commits or a base refresh
 need checks for that updated state. A green run on an older head or a queued
 merge is not completion evidence.
 
@@ -131,11 +125,10 @@ those through the affected system's own workflow.
 
 ## Source lint
 
-The disabled [Source lint workflow](.github/workflows/source-lint.yml) remains
-tracked for rollback. The native `repository` lane checks Python and JavaScript
+The native `repository` lane checks Python and JavaScript
 files selected by [`.github/source-lint.json`](.github/source-lint.json), then
 runs actionlint and the zizmor security audit. It calls `bash scripts/ci/check-policy.sh` for the same policy, using the exact
-SourceLint ref below and the matching hosted actionlint/zizmor versions.
+SourceLint ref below and pinned actionlint/zizmor versions.
 `make check` does not run these shared tools. See the
 [CI index](docs/woodpecker-transition.md#ci-organization) for prerequisites and
 the retained platform, browser and publication boundaries.
@@ -160,24 +153,21 @@ the fork before reproducibility tests. It does not verify the upstream release
 ZIP or publish an archive. Installed skills and links are untouched. Network
 access is required.
 
-Automated PR/main checks run the complete Node harness with real Chromium in
-Woodpecker. Both legacy GitHub shard names join that full result; neither may
-reuse the portable workflow's status. Manual and weekly GitHub runs retain two
-exhaustive hosted shards. The separate serialized WebM/site integration job stays
-hosted with real Chrome. Reproduce with `make test-archify
-ARCHIFY_TEST_ARGS=--shard=1/2` (then 2/2), or `ARCHIFY_TEST_ARGS=--browser`.
+Woodpecker runs the complete Node harness and, as a separate step, the
+serialized WebM/site integration (`ARCHIFY_TEST_ARGS=--browser`, with FFmpeg),
+both with distribution Chromium. PRs run them when Archify, its runner,
+provenance, the Makefile or the workflow change; main pushes, manual runs and
+the weekly cron always run the full fork. Reproduce with `make test-archify`,
+`ARCHIFY_TEST_ARGS=--shard=1/2` (then 2/2), or `ARCHIFY_TEST_ARGS=--browser`.
 Set `ARCHIFY_CHROME` to a headless Chrome executable for browser coverage.
-Dorny selects these jobs for Archify, provenance, runner, or workflow changes;
-main, scheduled, and manual runs validate the full fork. The existing required
-`validate` job also requires every selected Archify job to succeed.
 
 The current full harness contains 1,026 tests. With Chrome configured, its
 ordinary run passes 1,022 and retains four existing skips: two serialized site
 cases run in the separate WebM/site job, one needs an external MCO source fixture,
 and one intentionally requires a Node major other than the canonical 22. Without
 Chrome, a local run instead skips 27 tests; that incomplete browser result cannot
-qualify the native lane. Record actual native workflow/child results, Chromium
-version, and skip reasons before retiring hosted runtime work.
+qualify the native lane. Record actual native workflow results, Chromium
+version, and skip reasons when the harness changes.
 
 ## Managed integration validation
 
@@ -190,12 +180,10 @@ SHA-256, limits the download to 64 KiB and 60 seconds, and bounds validation to
 four minutes. Local reproduction needs Bash and Python 3 on Linux/macOS with
 HTTPS access. It uses temporary files and requires no secrets or installed skill links.
 
-Source/workflow policy now runs in Woodpecker. Duplicate GitHub policy workflows
-are disabled, including manual and scheduled execution, after verified cutover.
-Their tracked source remains available for rollback. The mixed
-Spec Kit workflow stays active for manual read-only validation and its
-scheduled/manual updater. Automatic PR/push validation is covered by the native
-repository-policy gate after exact-head PR and genuine-main acceptance.
+Source/workflow policy runs in Woodpecker. The hosted Spec Kit workflow stays
+only for manual read-only validation and its scheduled/manual updater, which
+opens PRs and needs GitHub write access. Automatic PR/push validation is the
+native repository-policy gate.
 
 The repository maintainer reviews the validator pin during monthly dependency
 maintenance and whenever a shared-validator security fix is published. Review

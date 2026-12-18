@@ -163,17 +163,8 @@ availability or section anchors. These checks do not prove every skill's runtime
 behavior; validate changed workflows with relevant task evidence too.
 
 `make check` does not include `make test-archify`, Source lint, actionlint, or
-zizmor. Woodpecker runs the [portable gate](.woodpecker/portable.yml) and selected
-[full Archify harness](.woodpecker/archify.yml) with real Chromium.
-[GitHub CI](.github/workflows/ci.yml) selects Archify jobs for relevant PR paths,
-including provenance changes; automated checks join the full native harness,
-while manual and scheduled CI retain the hosted runtime shards. Its
-weekly schedule also retains the portable environment check. The native
-[repository lane](.woodpecker/repository.yml) runs shared source, workflow-security
-and managed Spec Kit checks through `bash scripts/ci/check-policy.sh`. The
-duplicate hosted [Source lint](.github/workflows/source-lint.yml) workflow is
-disabled and remains tracked for rollback. See [RELEASING.md](RELEASING.md) for
-the complete merge gate and local reproduction requirements.
+zizmor. All CI runs in Woodpecker; see [Woodpecker validation](#woodpecker-validation)
+and [RELEASING.md](RELEASING.md) for the merge gate and local reproduction.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing and
 [RELEASING.md](RELEASING.md) for PRs, merges, and recovery. Reviewed changes are
@@ -215,25 +206,23 @@ retained upstream notices, and dependency or asset exceptions.
 
 ## Woodpecker validation
 
-[The portable pipeline](.woodpecker/portable.yml) runs the same client-loader
-checks and `make check-fast test portability` gate as hosted CI on pull requests
-and main pushes. It uses pinned official Node 22 and clone images. Distribution
-packages resolve from Debian's configured repositories; the Python metadata
-parser version comes from `requirements-dev.txt` in a disposable virtualenv.
-There are no installation-link changes, publication secrets, privileged
-containers, or host mounts.
+All CI runs in Woodpecker. GitHub keeps only Dependabot, the Spec Kit updater and
+maintainer auto-assignment, which need GitHub write access.
 
-The [Archify pipeline](.woodpecker/archify.yml) follows portable validation and
-runs the unchanged `make test-archify` target with Node 22 and real Chromium.
-Its PR paths match GitHub's selection; main pushes and native manual runs check
-the full harness. Both legacy GitHub shard check names require the same complete
-native result on automated events. Manual and weekly GitHub runs retain their
-actual hosted shards; the serialized WebM/site job remains hosted throughout.
+| Workflow | Runs | Covers |
+| --- | --- | --- |
+| [portable](.woodpecker/portable.yml) | Every PR, main push, manual, weekly cron | Client loaders and `make check-fast test portability` |
+| [repository](.woodpecker/repository.yml) | Every PR, main push, manual | Shared source lint, actionlint, zizmor and Spec Kit integrity via `bash scripts/ci/check-policy.sh` |
+| [archify](.woodpecker/archify.yml) | Every PR (heavy steps only for Archify paths), main push, manual, weekly cron | Full `make test-archify` harness and the serialized WebM/site suite with real Chromium |
+| [devenv](.woodpecker/devenv.yml) | Every PR (heavy steps only for environment, script or test paths), main push, manual, weekly cron | `devenv test` on Linux and a dry-run devcontainer image build |
+| [macos](.woodpecker/macos.yml) | Installation-path PRs, main push, manual, weekly cron | `make test-installation` on mac01 |
+| [upstream-audit](.woodpecker/upstream-audit.yml) | Manual, weekly cron | `scripts/audit-upstreams.py --check` |
 
-GitHub retains the native macOS installation, serialized Archify WebM/site integration,
-Nix/devcontainer image, source lint, and workflow-security lanes. Its weekly
-schedule retains the portable environment check. For PR/main changes, the stable
-`validate` gate joins the exact native result, binding repository, revision, event
-context, publisher and pipeline. Review
-Woodpecker image digests monthly and on security releases; Dependabot's existing
-Dockerfile monitoring does not update YAML image references.
+Branch protection requires `ci/woodpecker/pr/portable`, `repository`, `archify`
+and `devenv`. Those four workflows always start on a PR and skip their heavy
+steps when the selected paths are untouched, so the required status always
+exists. macOS `devenv test` parity waits for Nix on mac01.
+
+Images are official, pinned by digest, unprivileged and use no host mounts or
+publication secrets. Review Woodpecker image digests monthly and on security
+releases; Dependabot does not update YAML image references.
