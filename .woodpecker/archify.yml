@@ -35,6 +35,7 @@ steps:
           include:
             - 'skills/archify/**'
             - 'scripts/test_archify.py'
+            - 'scripts/archify-fork-tests/**'
             - 'tests/test_archify_runner.py'
             - 'tests/test_woodpecker_archify_selection.py'
             - 'UPSTREAMS.json'
