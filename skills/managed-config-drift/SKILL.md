@@ -21,4 +21,6 @@ Read repository guidance and generator commands before judging a difference. Nev
 
 Use `omarchy` for configuration owned by an identified Omarchy installation, not arbitrary Hyprland files. Use [nixos](../nixos/SKILL.md) when modules generate the live paths; reconcile the declarative source instead of replacing store symlinks. Use `sensitive-info-audit` before adding previously untracked live configuration to Git.
 
+Use [klipper-printer-config](../klipper-printer-config/SKILL.md) for the meaning of differences in a Klipper printer configuration, such as its `SAVE_CONFIG` calibration block and snapshots, and for any write to the printer.
+
 Use `arch-update-recovery` when drift was introduced by an Arch-family package transaction, `.pacnew`/`.pacsave` files, a snapshot rollback, or boot-chain regeneration. Use `backup-restore-verification` to prove a managed source can actually be recovered; a clean comparison alone does not prove that.
