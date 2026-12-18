@@ -50,14 +50,17 @@ steps:
     commands:
       - apt-get update
       # Code Analysis needs Go (1.18+) and Cargo/rustc (1.71+), which hosted runners preinstall.
-      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core golang-go rustc cargo
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core golang-go rustc cargo tini
       - node --version
       - python3 --version
       - chromium --version
       - go version
       - cargo --version
       - test -x "$ARCHIFY_CHROME"
-      - make test-archify
+      # Orphaned Chrome helpers re-parent to the step shell (PID 1), which never
+      # reaps them; tini -s does. A loaded runner once left Chrome hung for
+      # 100 minutes, so timeout turns any hang into a prompt failure.
+      - timeout --kill-after=2m 90m tini -s -- make test-archify
 
   # Formerly the hosted "Archify WebM and site integration" job.
   - name: browser-integration
@@ -69,7 +72,7 @@ steps:
       ARCHIFY_CHROME_NO_SANDBOX: '1'
     commands:
       - apt-get update
-      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium ffmpeg fonts-liberation fonts-dejavu-core
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium ffmpeg fonts-liberation fonts-dejavu-core tini
       - chromium --version
       - ffmpeg -hide_banner -version
-      - make test-archify ARCHIFY_TEST_ARGS=--browser
+      - timeout --kill-after=2m 90m tini -s -- make test-archify ARCHIFY_TEST_ARGS=--browser
