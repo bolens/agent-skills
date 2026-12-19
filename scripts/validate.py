@@ -91,6 +91,9 @@ for directory, children, files in os.walk(ROOT):
     )
     for filename in sorted(files):
         path = Path(directory) / filename
+        # Imported analyzer fixtures include deliberately invalid sources.
+        if "fixtures" in path.relative_to(ROOT).parts:
+            continue
         if path.suffix == ".py":
             ast.parse(path.read_text(), filename=str(path))
         elif path.suffix == ".sh":

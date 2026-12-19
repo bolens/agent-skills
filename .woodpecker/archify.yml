@@ -23,18 +23,19 @@ when:
 
 steps:
   - name: select
-    image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    image: docker.io/library/node:26-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072
     commands:
       - echo "Archify steps run for $CI_PIPELINE_EVENT; on PRs only when selected paths change."
 
   - name: verify
-    image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    image: docker.io/library/node:26-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072
     when: &archify-selected
       - event: pull_request
         path:
           include:
             - 'skills/archify/**'
             - 'scripts/test_archify.py'
+            - 'scripts/archify-fork-tests/**'
             - 'tests/test_archify_runner.py'
             - 'tests/test_woodpecker_archify_selection.py'
             - 'UPSTREAMS.json'
@@ -48,16 +49,22 @@ steps:
       ARCHIFY_CHROME_NO_SANDBOX: '1'
     commands:
       - apt-get update
-      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core
+      # Code Analysis needs Go (1.18+) and Cargo/rustc (1.71+), which hosted runners preinstall.
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium fonts-liberation fonts-dejavu-core golang-go rustc cargo tini
       - node --version
       - python3 --version
       - chromium --version
+      - go version
+      - cargo --version
       - test -x "$ARCHIFY_CHROME"
-      - make test-archify
+      # Orphaned Chrome helpers re-parent to the step shell (PID 1), which never
+      # reaps them; tini -s does. A loaded runner once left Chrome hung for
+      # 100 minutes, so timeout turns any hang into a prompt failure.
+      - timeout --kill-after=2m 90m tini -s -- make test-archify
 
   # Formerly the hosted "Archify WebM and site integration" job.
   - name: browser-integration
-    image: docker.io/library/node:22-trixie-slim@sha256:be1e2a3dc2c4fd68cdfadad2a696a280e0d2749098bee509230174d72fb768c6
+    image: docker.io/library/node:26-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072
     when: *archify-selected
     environment:
       DEBIAN_FRONTEND: noninteractive
@@ -65,7 +72,7 @@ steps:
       ARCHIFY_CHROME_NO_SANDBOX: '1'
     commands:
       - apt-get update
-      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium ffmpeg fonts-liberation fonts-dejavu-core
+      - apt-get install -y --no-install-recommends ca-certificates make git python3 zip unzip chromium ffmpeg fonts-liberation fonts-dejavu-core tini
       - chromium --version
       - ffmpeg -hide_banner -version
-      - make test-archify ARCHIFY_TEST_ARGS=--browser
+      - timeout --kill-after=2m 90m tini -s -- make test-archify ARCHIFY_TEST_ARGS=--browser

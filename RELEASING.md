@@ -141,15 +141,29 @@ PR head before merging.
 
 ## Archify test coverage
 
-With Node 22 active, `make test-archify` fetches the exact `UPSTREAMS.json` audited revision into a
+With Node 26 active, `make test-archify` fetches the exact `UPSTREAMS.json` audited revision into a
 temporary workspace, replaces its entire Archify directory with this local
-fork, installs locked test dependencies, and runs the native generated-file,
-golden, and complete Node test suite. The upstream parent directory supplies
-website and release fixtures absent from the packaged skill. Its notice checker
-requires this fork's pinned Simple Icons version and mirrors the packaged notice
-into the temporary repository root; all disclosure and byte-match checks remain.
-The temporary index includes the fork files, and its ZIP fixture is rebuilt for
-the fork before reproducibility tests. It does not verify the upstream release
+fork, installs upstream's pinned pnpm privately, and installs the workspace
+dependencies. Only the fork's Simple Icons entry may change the temporary
+lockfile. Only upstream's Node 22 release toolchain certifies canonical
+ZIP bytes, so the harness builds the workspace archive with upstream's
+runtime-neutral test writer, as upstream's own tests do on other Node versions. It runs the generated-file and golden checks, the fork's policy tests
+from `scripts/archify-fork-tests/`, the Code Analysis module suite at a bounded
+concurrency of four, and the complete repository Node suite. Upstream keeps its
+tests outside the packaged skill, so the parent directory supplies them along
+with website and release fixtures. Tests run with Git's global and system
+configuration disabled.
+
+The adapter keeps upstream assertions intact. Several upstream tests and
+contracts hardcode the Simple Icons version and the archify.si update manifest;
+the adapter substitutes the fork's pins, with an exact count per file. Upstream
+update-check and page-notice tests run with the fork's opt-in variables set,
+while the fork tests verify the defaults without them. Checked-in upstream
+pages embed the software notices, so the adapter rebinds that exact block to
+the fork's notices and updates every recorded digest of those pages. Any other
+rendering drift still fails. The packaged notice is mirrored into the temporary
+repository root, the temporary index includes the fork files, and the ZIP
+fixture is rebuilt for the fork. The run does not verify the upstream release
 ZIP or publish an archive. Installed skills and links are untouched. Network
 access is required.
 
@@ -161,13 +175,18 @@ the weekly cron always run the full fork. Reproduce with `make test-archify`,
 `ARCHIFY_TEST_ARGS=--shard=1/2` (then 2/2), or `ARCHIFY_TEST_ARGS=--browser`.
 Set `ARCHIFY_CHROME` to a headless Chrome executable for browser coverage.
 
-The current full harness contains 1,026 tests. With Chrome configured, its
-ordinary run passes 1,022 and retains four existing skips: two serialized site
-cases run in the separate WebM/site job, one needs an external MCO source fixture,
-and one intentionally requires a Node major other than the canonical 22. Without
-Chrome, a local run instead skips 27 tests; that incomplete browser result cannot
-qualify the native lane. Record actual native workflow results, Chromium
-version, and skip reasons when the harness changes.
+At Archify 3.3.5, a local Linux run with Chromium (2026-12-17) ran three
+suites: the fork policy suite (5 of 5 passed), the Code Analysis suite (979 of
+1,005 passed, 26 skipped), and the repository suite (5,614 of 5,638 passed, 24
+skipped). The skips are Windows-, case-, and normalization-only filesystem
+cases, jscpd and libclang integrations that are not installed, an external MCO
+fixture, a non-canonical toolchain case, an FFmpeg decode check, and the
+serialized site cases covered by `--browser`. The same day, `--browser` passed the WebM smoke (6 of 6),
+site integration (7 of 7), and browser suites (577 of 579, 2 skipped). Code
+Analysis's Java, Go, and Rust
+extractor tests expect those toolchains; record their result in the native
+container before relying on it. Record actual native workflow results,
+Chromium version, and skip reasons when the harness changes.
 
 ## Managed integration validation
 

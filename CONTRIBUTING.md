@@ -72,7 +72,7 @@ Maintenance requires Python 3.10 or newer, Node.js 18 or newer, and Bash for she
 syntax validation. Install ShellCheck for the shell lint coverage used in CI.
 Individual skills may need additional tools for behavioral validation.
 Git and Make are also required by repository tooling. The optional full Archify
-suite needs Node 22 and its platform/browser dependencies.
+suite needs Node 26 and its platform/browser dependencies.
 
 | Command | Evidence |
 | --- | --- |
