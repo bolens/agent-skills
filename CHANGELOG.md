@@ -13,8 +13,9 @@ All notable changes to this hard-fork collection are documented here.
 
 - Make the Archify test harness steady on shared runners: longer browser
   readiness deadlines, two Code Analysis test files at a time with the
-  memory-heavy self-extraction test run alone and in sequence, and no live
-  update check in the route-regression finalize test.
+  memory-heavy self-extraction test run alone and in sequence, no live
+  update check in the route-regression finalize test, and a polled focus
+  handoff into the hosted Viewer frame.
 
 ### Added
 
