@@ -188,6 +188,11 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Changed
 
+- Import Omarchy `quattro` at `55b6d956f` into `omarchy`: apps, shell, and system
+  guides, config backup and undo, desktop verification, Lua Hyprland bindings, and
+  the systemd user session. Route new themes, plugins, apps, games, and upstream
+  reports to Omarchy's own skills, and track the `omacom/omarchy` URL.
+
 - Align commit messages and PR titles with Conventional Commits, and release
   version selection with SemVer across authoring, validation, and delivery skills.
   Preserve repository policies and native package version rules.

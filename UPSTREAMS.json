@@ -149,11 +149,11 @@
     },
     "omarchy": {
       "license": {"spdx": "MIT", "path": "LICENSE", "upstream_path": "LICENSE", "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2"},
-      "url": "https://github.com/basecamp/omarchy",
+      "url": "https://github.com/omacom/omarchy",
       "branch": "quattro",
       "path": "default/agents/skills/omarchy",
-      "audited_ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
-      "local_changes": ["Keep desktop-session.md and its workstation health and config-drift routing.", "Scope desktop triggers to identified Omarchy-owned configuration, preserve other distributions and source-development exclusion, and carry existing reset authorization forward."]
+      "audited_ref": "55b6d956f026d864a6781c9beb9ad25cecf51be4",
+      "local_changes": ["Keep desktop-session.md and its workstation health and config-drift routing.", "Scope desktop triggers to identified Omarchy-owned configuration, preserve other distributions and source-development exclusion, and carry existing reset authorization forward.", "Describe the session as the systemd user session in the architecture table and desktop-session.md; env.d files remain under ~/.config/uwsm/."]
     },
     "performance": {
       "license": {"spdx": "MIT", "path": "LICENSE", "upstream_path": "LICENSE", "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"},
