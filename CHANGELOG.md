@@ -203,6 +203,10 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Changed
 
+- Import Omarchy's crash skill at `55b6d956f` into `diagnose-crash`, which now tracks
+  `omacom/omarchy` `omarchy-diagnose-crash`. Route confirmed Omarchy bugs to
+  `omarchy-contribute` instead of the removed `reporting.md`, and scope the
+  description to Linux hosts generally so it is distinct from Omarchy's own skill.
 - Import Omarchy `quattro` at `55b6d956f` into `omarchy`: apps, shell, and system
   guides, config backup and undo, desktop verification, Lua Hyprland bindings, and
   the systemd user session. Route new themes, plugins, apps, games, and upstream

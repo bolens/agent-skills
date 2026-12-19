@@ -598,14 +598,14 @@
       "hard_fork": true,
       "origin": {
         "type": "git",
-        "url": "https://github.com/basecamp/omarchy",
+        "url": "https://github.com/omacom/omarchy",
         "branch": "quattro",
-        "path": "default/agents/skills/diagnose-crash",
-        "ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
+        "path": "default/agents/skills/omarchy-diagnose-crash",
+        "ref": "55b6d956f026d864a6781c9beb9ad25cecf51be4",
         "local_changes": [
           "Route cross-subsystem failures through workstation-health-triage.",
           "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant.",
-          "Keep a distro-generic description that defers Omarchy crash notifications to Omarchy's installed omarchy-diagnose-crash skill."
+          "Keep the diagnose-crash name and a concise distro-generic description that defers Omarchy crash notifications to Omarchy's installed omarchy-diagnose-crash skill; point non-Omarchy crashes at their owning upstream project."
         ],
         "license": {
           "spdx": "MIT",
