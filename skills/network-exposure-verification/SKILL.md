@@ -1,6 +1,6 @@
 ---
 name: network-exposure-verification
-description: Verify intended service reachability and isolation across host firewalls, Docker publishing, IPv4/IPv6, DNS, TLS, and LAN/WAN or VPN client paths. Use for exposure audits and network-policy verification, not broad external scanning or application authorization testing.
+description: "Verify intended service reachability and isolation across firewalls, Docker publishing, IPv4/IPv6, DNS, TLS, and LAN, WAN, or VPN paths. Not for external scanning."
 ---
 
 # Network exposure verification

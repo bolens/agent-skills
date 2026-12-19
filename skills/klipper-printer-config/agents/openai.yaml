@@ -1,0 +1,4 @@
+interface:
+  display_name: "Klipper printer config"
+  short_description: "Maintain Klipper printer config backups safely"
+  default_prompt: "Review this printer configuration repository statically and plan any live change with a rollback first."

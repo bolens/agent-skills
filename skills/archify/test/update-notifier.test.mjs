@@ -1982,8 +1982,10 @@ test('an empty precheck snapshot cannot start a second concurrent network reques
   assert.equal(requests, 1);
 });
 
-test('two promoters cannot replace and then steal a stale empty active claim', async (t) => {
+test('two promoters cannot replace and then steal a stale empty active claim', { timeout: parentCheckTimeoutMs }, async (t) => {
   const testFixture = fixture();
+  // The held fetch must outlast the overlapping check on a loaded runner.
+  const heldFetchWatchdog = { timeoutMs: childCheckTimeoutMs };
   t.after(() => fs.rmSync(testFixture.root, { recursive: true, force: true }));
   const activeClaim = path.join(stateDirectory(testFixture), 'active-claim');
   fs.mkdirSync(activeClaim, { recursive: true });
@@ -2001,14 +2003,14 @@ test('two promoters cannot replace and then steal a stale empty active claim', a
     return new Promise((resolve) => { releaseFetch = resolve; });
   };
 
-  const delayedRetirement = checkForUpdate(options(testFixture, fetchImpl));
+  const delayedRetirement = checkForUpdate(options(testFixture, fetchImpl, heldFetchWatchdog));
   await pause.reached;
   fs.utimesSync(
     path.join(operationPath(testFixture, 'pending', 1n), 'owner.json'),
     staleTime,
     staleTime,
   );
-  const claimedCheck = checkForUpdate(options(testFixture, fetchImpl));
+  const claimedCheck = checkForUpdate(options(testFixture, fetchImpl, heldFetchWatchdog));
   await fetchStarted;
   pause.release();
   assert.deepEqual(await delayedRetirement, { status: 'silent', reason: 'check-in-progress' });
@@ -2228,8 +2230,10 @@ test('an expired active owner cannot start a network request', async (t) => {
   assert.equal(requests, 0);
 });
 
-test('a fenced owner rechecks its active claim immediately before network access', async (t) => {
+test('a fenced owner rechecks its active claim immediately before network access', { timeout: parentCheckTimeoutMs }, async (t) => {
   const testFixture = fixture();
+  // The held fetch must outlast the overlapping check on a loaded runner.
+  const heldFetchWatchdog = { timeoutMs: childCheckTimeoutMs };
   t.after(() => fs.rmSync(testFixture.root, { recursive: true, force: true }));
   const pendingOne = path.basename(operationPath(testFixture, 'pending', 1n));
   const claimOne = path.basename(operationPath(testFixture, 'claim', 1n));
@@ -2250,7 +2254,7 @@ test('a fenced owner rechecks its active claim immediately before network access
     return new Promise((resolve) => { releaseFetch = resolve; });
   };
 
-  const delayedOwner = checkForUpdate(options(testFixture, fetchImpl));
+  const delayedOwner = checkForUpdate(options(testFixture, fetchImpl, heldFetchWatchdog));
   await pause.reached;
   const staleTime = new Date(Date.now() - 60_000);
   fs.utimesSync(
@@ -2258,7 +2262,7 @@ test('a fenced owner rechecks its active claim immediately before network access
     staleTime,
     staleTime,
   );
-  const successor = checkForUpdate(options(testFixture, fetchImpl));
+  const successor = checkForUpdate(options(testFixture, fetchImpl, heldFetchWatchdog));
   await fetchStarted;
   assert.equal(requests, 1);
 
@@ -2272,8 +2276,10 @@ test('a fenced owner rechecks its active claim immediately before network access
   assert.equal(requests, 1);
 });
 
-test('an overlapping check reads the last-good candidate while another process refreshes it', async (t) => {
+test('an overlapping check reads the last-good candidate while another process refreshes it', { timeout: parentCheckTimeoutMs }, async (t) => {
   const testFixture = fixture();
+  // The held fetch must outlast the overlapping check on a loaded runner.
+  const heldFetchWatchdog = { timeoutMs: childCheckTimeoutMs };
   t.after(() => fs.rmSync(testFixture.root, { recursive: true, force: true }));
   let requests = 0;
   let releaseRefresh;
@@ -2286,8 +2292,9 @@ test('an overlapping check reads the last-good candidate while another process r
     return new Promise((resolve) => { releaseRefresh = resolve; });
   };
 
-  const first = await checkForUpdate(options(testFixture, fetchImpl));
+  const first = await checkForUpdate(options(testFixture, fetchImpl, heldFetchWatchdog));
   const refreshOptions = options(testFixture, fetchImpl, {
+    ...heldFetchWatchdog,
     now: () => baseTime + (73 * 60 * 60 * 1_000),
   });
   const refresh = checkForUpdate(refreshOptions);

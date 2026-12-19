@@ -1,6 +1,6 @@
 ---
 name: cli-web-evidence
-description: Verify websites and web applications through CLI browser automation, screenshots, visual comparisons, and interaction evidence. Use for CLI web capture, visual QA, browser-flow verification, or proof that a web change works. Do not use for general web research or an explicit in-app browser request.
+description: "Verify web apps with CLI browser automation: screenshots, visual diffs, and interaction proof that a change works. Not for web research or an in-app browser request."
 ---
 
 # CLI web evidence

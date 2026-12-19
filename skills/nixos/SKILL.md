@@ -1,6 +1,6 @@
 ---
 name: nixos
-description: Configure, diagnose, and safely update NixOS hosts and reproducible development VMs through modules, pinned inputs, generations, and activation. Use for NixOS system configuration, recovery, or OS-level integration tests, not ordinary Nix shells, package recipes, nix-darwin, or standalone Home Manager on another OS.
+description: "Configure, diagnose, and safely update NixOS hosts and development VMs through modules, pinned inputs, and generations. Not for plain Nix shells, packaging, nix-darwin, or standalone Home Manager."
 ---
 
 # NixOS configuration and recovery

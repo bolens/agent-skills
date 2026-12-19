@@ -1,10 +1,11 @@
 # Skill installation and metadata parsing on a real macOS filesystem (APFS,
 # case-insensitive). Formerly the hosted "Native macOS skill installation" job.
-# Runs on mac01 (Intel, platform=darwin/amd64, local backend) with Python from
-# the Command Line Tools and the dev requirements in a venv inside the
-# temporary workspace. PRs run it only when installation code, its tests or
-# this file change, so unrelated PRs never wait on the on-demand VM; main
-# pushes, manual runs and the weekly cron always run it.
+# Runs on mac01 (Intel, platform=darwin/amd64, local backend). The repository
+# needs Python 3.10+, newer than the Command Line Tools' 3.9, so the job fetches
+# a checksum-pinned uv and creates a Python 3.13 venv inside the temporary
+# workspace. PRs run it only when installation code, its tests or this file
+# change, so unrelated PRs never wait on the on-demand VM; main pushes, manual
+# runs and the weekly cron always run it.
 labels:
   platform: darwin/amd64
   backend: local
@@ -26,12 +27,14 @@ steps:
   - name: installation
     image: bash
     environment:
-      # Apple's Command Line Tools Python caches bytecode under
-      # ~/Library/Caches; the tests point HOME at an empty directory and
-      # require it to stay empty.
+      # The tests point HOME at an empty directory and require it to stay
+      # empty; keep bytecode caches from creating ~/Library/Caches there.
       PYTHONDONTWRITEBYTECODE: '1'
     commands:
-      - python3 --version
-      - python3 -m venv .ci-venv
-      - .ci-venv/bin/python3 -m pip install --disable-pip-version-check -q -r requirements-dev.txt
+      - curl -fsSL -o uv.tar.gz https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-apple-darwin.tar.gz
+      - echo "07fdb9ee2c47f75a690aa112499a47795d16f4d4c6003e1fb039d129a7f75f45  uv.tar.gz" | shasum -a 256 -c -
+      - tar -xzf uv.tar.gz
+      - uv-x86_64-apple-darwin/uv venv --python 3.13 .ci-venv
+      - uv-x86_64-apple-darwin/uv pip install --python .ci-venv/bin/python -r requirements-dev.txt
+      - .ci-venv/bin/python --version
       - env PATH="$CI_WORKSPACE/.ci-venv/bin:/usr/bin:/bin:/usr/sbin:/sbin" make test-installation
