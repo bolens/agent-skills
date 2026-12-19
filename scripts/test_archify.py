@@ -147,6 +147,15 @@ ROUTE_FINALIZE = ("test/architecture-route-regressions.test.mjs",
                   "output, '--json'],\n    { encoding: 'utf8' });",
                   "output, '--json'],\n    { encoding: 'utf8', env: { ...process.env,"
                   " ARCHIFY_UPDATE_CHECK_DISABLED: '1' } });")
+# The hosted Viewer is an out-of-process iframe, so Tab moves focus into it
+# asynchronously. Upstream reads focus once, one task after the key; a loaded
+# runner can read it before the handoff. Poll for it instead, same assertion.
+HOSTED_TAB = ("test/explainer-embeds-browser.test.mjs",
+              "pageValue(browser,`document.activeElement.matches('#diagram-dialog iframe')`)",
+              "pageValue(browser,`new Promise(resolve=>{const start=performance.now();"
+              "(function check(){if(document.activeElement.matches('#diagram-dialog iframe'))"
+              "return resolve(true);if(performance.now()-start>" + BROWSER_WAIT_DEADLINE + ")"
+              "return resolve(false);setTimeout(check,50);})();})`)")
 # Self-bootstrap extracts the whole package twice at about 2 GB each. Run the
 # two independent captures one after another, alone, with a 300-second limit,
 # so a shared 6 GiB runner is not OOM-killed. The comparison is unchanged.
@@ -276,8 +285,8 @@ def main() -> int:
                       "'--experimental-loader', loader, '--test', '--test-concurrency=2',",
                       "'--experimental-loader', loader, '--test', '--test-reporter=tap', '--test-concurrency=2',")
         relax_browser_waits(workspace)
-        relative, old, new = ROUTE_FINALIZE
-        replace_exact(workspace, {relative: 1}, old, new)
+        for relative, old, new in (ROUTE_FINALIZE, HOSTED_TAB):
+            replace_exact(workspace, {relative: 1}, old, new)
         # Packaging tests use the Git index to select files. Include this fork's
         # additions and removals in the disposable index, without publishing it.
         run(["git", "add", "-A", "--", "archify", "test", "scripts", "THIRD_PARTY_NOTICES.md"], workspace)
