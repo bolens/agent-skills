@@ -11,6 +11,10 @@ All notable changes to this hard-fork collection are documented here.
   Actions, and drop the hosted native-status join. GitHub keeps Dependabot, the
   Spec Kit updater and auto-assignment.
 
+- Make the Archify test harness steady on shared runners: longer browser
+  readiness and self-extraction deadlines, two Code Analysis test files at a
+  time, and no live update check in the route-regression finalize test.
+
 ### Added
 
 - Re-entry guidance for stale work in Git freshness, adapted from tstack's

@@ -105,6 +105,63 @@ def replace_exact(workspace: Path, expected: dict[str, int], old: str, new: str)
         path.write_text(content.replace(old, new))
 
 
+# Browser suites poll for page readiness with fixed deadlines of 2-15 seconds.
+# A busy CI runner throttles headless animation frames past them. Raise only
+# those deadlines; every condition and assertion stays as upstream wrote it.
+# Elapsed-interval waits that measure motion (150 ms, 500 ms) are untouched.
+BROWSER_WAIT_DEADLINE = "60000"
+BROWSER_WAITS = (
+    ("performance.now()-start>12000", "performance.now()-start>", {
+        "test/focus-browser.test.mjs": 1, "test/semantic-lens-browser.test.mjs": 1,
+        "test/intent-trace-browser.test.mjs": 1, "test/route-probe-browser.test.mjs": 1}),
+    ("performance.now() - start > 12000", "performance.now() - start > ", {
+        "test/motion-governor-browser.test.mjs": 1}),
+    ("performance.now()-start>15000", "performance.now()-start>", {
+        "test/sequence-note-export-browser.test.mjs": 1}),
+    ("performance.now()-started>10000", "performance.now()-started>", {
+        "test/reading-address-browser.test.mjs": 1}),
+    ("performance.now() - start > 10000", "performance.now() - start > ", {
+        "test/bottom-node-index-browser.test.mjs": 1, "test/node-index-route-browser.test.mjs": 1}),
+    ("performance.now()-start > 10000", "performance.now()-start > ", {
+        "test/finder-browser.test.mjs": 1}),
+    ("performance.now()-start>5000", "performance.now()-start>", {
+        "test/export-selection-browser.test.mjs": 2}),
+    ("performance.now()-start>2000", "performance.now()-start>", {
+        "test/explainer-embeds-browser.test.mjs": 2}),
+    ("Date.now() - start > 10000", "Date.now() - start > ", {
+        "test/code-analysis-browser.test.mjs": 1}),
+    ("createViewerClick({ send, run, timeout: 10000 })", None, {
+        "test/bottom-node-index-browser.test.mjs": 1, "test/finder-browser.test.mjs": 1,
+        "test/node-index-route-browser.test.mjs": 1}),
+    ("createViewerClick({ send, run, timeout: 5000 })", None, {
+        "test/export-selection-browser.test.mjs": 1}),
+    ("createViewerClick({ send, run, timeout: 12000 })", None, {
+        "test/route-probe-browser.test.mjs": 1}),
+)
+
+
+# Every other upstream finalize test sets upstream's update-check kill switch.
+# This one does not, so under the harness's upstream defaults it raced a live
+# manifest request and the shared update cache against concurrent tests.
+ROUTE_FINALIZE = ("test/architecture-route-regressions.test.mjs",
+                  "output, '--json'],\n    { encoding: 'utf8' });",
+                  "output, '--json'],\n    { encoding: 'utf8', env: { ...process.env,"
+                  " ARCHIFY_UPDATE_CHECK_DISABLED: '1' } });")
+# Self-bootstrap runs two whole-package extractions at once under a 60-second
+# child limit; a shared 6 GiB runner can need longer. Only the limit changes.
+SELF_EXTRACT = ("archify/modules/code-analysis/test/extract-self.test.mjs",
+                "{ cwd: MODULE_ROOT, timeout: 60000 }",
+                "{ cwd: MODULE_ROOT, timeout: 300000 }")
+
+
+def relax_browser_waits(workspace: Path) -> None:
+    """Give browser readiness polls a CI-safe deadline, failing on drift."""
+    for old, prefix, expected in BROWSER_WAITS:
+        new = (prefix + BROWSER_WAIT_DEADLINE if prefix is not None
+               else f"createViewerClick({{ send, run, timeout: {BROWSER_WAIT_DEADLINE} }})")
+        replace_exact(workspace, expected, old, new)
+
+
 def embedded_notices(skill: Path) -> str:
     """Mirror renderers/shared/software-notices.mjs: the notice JSON in every page."""
     text = "\n\n".join(f"{name}\n{(skill / name).read_text().rstrip()}" for name in NOTICE_FILES)
@@ -214,6 +271,9 @@ def main() -> int:
         replace_exact(workspace, {"test/browser-gate.test.mjs": 1},
                       "'--experimental-loader', loader, '--test', '--test-concurrency=2',",
                       "'--experimental-loader', loader, '--test', '--test-reporter=tap', '--test-concurrency=2',")
+        relax_browser_waits(workspace)
+        relative, old, new = ROUTE_FINALIZE
+        replace_exact(workspace, {relative: 1}, old, new)
         # Packaging tests use the Git index to select files. Include this fork's
         # additions and removals in the disposable index, without publishing it.
         run(["git", "add", "-A", "--", "archify", "test", "scripts", "THIRD_PARTY_NOTICES.md"], workspace)
@@ -251,12 +311,20 @@ def main() -> int:
             run(["node", "test/golden.mjs"], workspace, env)
             if fork_tests:
                 run(["node", "--test", *fork_tests], workspace, env)
-            # Upstream's module script runs every file at full CPU parallelism;
-            # its 60-second self-extraction test then times out on busy hosts.
+            # Upstream's module script runs every file at full CPU parallelism,
+            # which exhausts a shared runner's memory; run two files at a time.
             analysis = workspace / "archify/modules/code-analysis"
             run(["pnpm", "run", "pretest"], analysis, env)
             analysis_tests = sorted(path.relative_to(analysis).as_posix() for path in (analysis / "test").glob("*.test.mjs"))
-            run(["node", "--test", "--test-concurrency=4", *analysis_tests], analysis, env)
+            # The Skill's own files are in the packaging index; restore this
+            # test after its run so later suites see the staged bytes.
+            relative, old, new = SELF_EXTRACT
+            original = (workspace / relative).read_text()
+            replace_exact(workspace, {relative: 1}, old, new)
+            try:
+                run(["node", "--test", "--test-concurrency=2", *analysis_tests], analysis, env)
+            finally:
+                (workspace / relative).write_text(original)
         run(["node", "scripts/run-tests.mjs", "--shard=" + args.shard], workspace, upstream_env)
     return 0
 
