@@ -147,11 +147,15 @@ ROUTE_FINALIZE = ("test/architecture-route-regressions.test.mjs",
                   "output, '--json'],\n    { encoding: 'utf8' });",
                   "output, '--json'],\n    { encoding: 'utf8', env: { ...process.env,"
                   " ARCHIFY_UPDATE_CHECK_DISABLED: '1' } });")
-# Self-bootstrap runs two whole-package extractions at once under a 60-second
-# child limit; a shared 6 GiB runner can need longer. Only the limit changes.
-SELF_EXTRACT = ("archify/modules/code-analysis/test/extract-self.test.mjs",
-                "{ cwd: MODULE_ROOT, timeout: 60000 }",
-                "{ cwd: MODULE_ROOT, timeout: 300000 }")
+# Self-bootstrap extracts the whole package twice at about 2 GB each. Run the
+# two independent captures one after another, alone, with a 300-second limit,
+# so a shared 6 GiB runner is not OOM-killed. The comparison is unchanged.
+SELF_EXTRACT_TEST = "test/extract-self.test.mjs"
+SELF_EXTRACT = (
+    ("{ cwd: MODULE_ROOT, timeout: 60000 }", "{ cwd: MODULE_ROOT, timeout: 300000 }"),
+    ("const [first, second] = await Promise.all([capture(OUT_A), capture(OUT_B)]);",
+     "const first = await capture(OUT_A);\n  const second = await capture(OUT_B);"),
+)
 
 
 def relax_browser_waits(workspace: Path) -> None:
@@ -316,15 +320,17 @@ def main() -> int:
             analysis = workspace / "archify/modules/code-analysis"
             run(["pnpm", "run", "pretest"], analysis, env)
             analysis_tests = sorted(path.relative_to(analysis).as_posix() for path in (analysis / "test").glob("*.test.mjs"))
+            analysis_tests.remove(SELF_EXTRACT_TEST)
+            run(["node", "--test", "--test-concurrency=2", *analysis_tests], analysis, env)
             # The Skill's own files are in the packaging index; restore this
             # test after its run so later suites see the staged bytes.
-            relative, old, new = SELF_EXTRACT
-            original = (workspace / relative).read_text()
-            replace_exact(workspace, {relative: 1}, old, new)
+            original = (analysis / SELF_EXTRACT_TEST).read_text()
+            for old, new in SELF_EXTRACT:
+                replace_exact(analysis, {SELF_EXTRACT_TEST: 1}, old, new)
             try:
-                run(["node", "--test", "--test-concurrency=2", *analysis_tests], analysis, env)
+                run(["node", "--test", SELF_EXTRACT_TEST], analysis, env)
             finally:
-                (workspace / relative).write_text(original)
+                (analysis / SELF_EXTRACT_TEST).write_text(original)
         run(["node", "scripts/run-tests.mjs", "--shard=" + args.shard], workspace, upstream_env)
     return 0
 

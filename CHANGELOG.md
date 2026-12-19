@@ -12,8 +12,9 @@ All notable changes to this hard-fork collection are documented here.
   Spec Kit updater and auto-assignment.
 
 - Make the Archify test harness steady on shared runners: longer browser
-  readiness and self-extraction deadlines, two Code Analysis test files at a
-  time, and no live update check in the route-regression finalize test.
+  readiness deadlines, two Code Analysis test files at a time with the
+  memory-heavy self-extraction test run alone and in sequence, and no live
+  update check in the route-regression finalize test.
 
 ### Added
 
