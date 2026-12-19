@@ -1,6 +1,6 @@
 ---
 name: release-packaging
-description: Design, implement, and verify portable release packages, source/binary/main variants, and lean installations across native package managers, app stores, and language registries. Use for packaging strategy, new distribution targets, release artifact preparation, or package portability and size work. Keep publication coordination, isolated dependency updates, and live system upgrades with their existing owners.
+description: "Design and verify release packages and lean installs across native package managers, app stores, and language registries. Not for publishing, single dependency bumps, or system upgrades."
 ---
 
 # Portable release packaging

@@ -1,6 +1,6 @@
 ---
 name: backup-restore-verification
-description: Verify that Linux, application, and homelab backups are current, complete, intact, and recoverable through bounded non-destructive restore drills. Use for backup audits, restore readiness, isolated service recovery drills, or recovery proof; do not overwrite live data by default.
+description: "Verify that backups are current, intact, and restorable through bounded non-destructive restore drills for Linux hosts, applications, and homelab services."
 ---
 
 # Backup and restore verification
