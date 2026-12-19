@@ -8,20 +8,20 @@ Tracked branch: `main`
 
 Original path: `archify`
 
-Last audited reference: `694919b8b402137380e97b4f65f0f9ae244cf622`
+Last audited reference: `50e924bcff4a9c89feb831b3ba94539e9cd84f72`
 
 Upstream license: [Apache-2.0 AND MIT](LICENSE)
 
-License source: [archify/LICENSE](https://github.com/tt-a1i/archify/blob/694919b8b402137380e97b4f65f0f9ae244cf622/archify/LICENSE)
+License source: [archify/LICENSE](https://github.com/tt-a1i/archify/blob/50e924bcff4a9c89feb831b3ba94539e9cd84f72/archify/LICENSE)
 
 Preserve during imports: `licenses`
 
 Local changes to retain:
 - Keep the fast-uri security override at 3.1.9 or a later audited release.
 - Preserve the original error as cause when preview directory watching fails, and attach causes to the CLI, delivery, story, locale and analysis rethrows that the shared source lint flags; keep the other lint fixes (dropped dead initializers, the earlier of duplicate zh-CN keys, split regex classes, explicit BOM escapes) behavior-preserving and marked in each changed file.
-- Clear the CodeQL findings in the 3.3.5 import: match tag attributes atomically so runs of ="" cannot backtrack exponentially, strip nested <style> wrappers to a fixed point, and reject vbscript: base URLs.
+- Clear the CodeQL findings from the 3.3.5 import: match tag attributes atomically so runs of ="" cannot backtrack exponentially, strip nested <style> wrappers to a fixed point, and reject vbscript: base URLs.
 - Retain upstream LICENSE, NOTICE, and LICENSE-MIT, bundled dependency licenses, third-party attribution additions, modification notices in changed files, and artifact/brand licensing guidance.
-- Keep upstream test assertions intact in the test adapter: substitute the fork's Simple Icons and update-manifest pins with exact counts so notice mutation tests still mutate, rebind embedded notices and their recorded digests, and isolate Git configuration.
+- Keep upstream test assertions intact in the test adapter: substitute the fork's Simple Icons and update-manifest pins with exact counts so notice mutation tests still mutate, rebind embedded notices and their recorded digests, and isolate Git configuration. Run the harness on Node 26: adopt the running Node and zlib as the workspace's canonical ZIP toolchain, give upstream update checks a private cache, and keep the byte-compared geometry test's CLI runs off the live release manifest.
 - Keep the concise task description with architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline, waterfall, repository-evidence, and Mermaid routing; do not adopt proactive explainer routing.
 - Keep the pinned GitHub Pages update manifest in skill-release.json and scripts/update-contract.mjs instead of archify.si.
 - Run update checks only for explicit discovery or maintenance: deliveries skip the check unless ARCHIFY_DELIVERY_UPDATE_CHECK=1, add no page notice unless ARCHIFY_DELIVERY_UPDATE_NOTICE_PAGE=1, and route imports through hard-fork review. Run upstream notice assertions with both opt-ins and keep the fork default tests.

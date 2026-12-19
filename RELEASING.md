@@ -145,9 +145,9 @@ With Node 26 active, `make test-archify` fetches the exact `UPSTREAMS.json` audi
 temporary workspace, replaces its entire Archify directory with this local
 fork, installs upstream's pinned pnpm privately, and installs the workspace
 dependencies. Only the fork's Simple Icons entry may change the temporary
-lockfile. Upstream builds its canonical ZIP with Node 22's bundled zlib;
-the workspace adopts the running Node 26 and its zlib instead, so the ZIP
-reproducibility and gate tests compare builds from that toolchain. It runs the generated-file and golden checks, the fork's policy tests
+lockfile. Only upstream's Node 22 release toolchain certifies canonical
+ZIP bytes, so the harness builds the workspace archive with upstream's
+runtime-neutral test writer, as upstream's own tests do on other Node versions. It runs the generated-file and golden checks, the fork's policy tests
 from `scripts/archify-fork-tests/`, the Code Analysis module suite at a bounded
 concurrency of four, and the complete repository Node suite. Upstream keeps its
 tests outside the packaged skill, so the parent directory supplies them along
