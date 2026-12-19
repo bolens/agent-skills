@@ -13,6 +13,18 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Re-entry guidance for stale work in Git freshness, adapted from tstack's
+  catch-up without its implicit close and force-push authority.
+
+- Add Klipper printer configuration guidance for live-versus-backup comparison,
+  hardware-safe edits, calibration evidence, and staged restores with an explicit
+  authority ladder for physical printer actions.
+
+- Add consumer-device-firmware for jailbroken device work and read-only firmware
+  research: exact model and firmware gating, preserved stock boot and recovery
+  paths, backups before writes, staged opt-in startup, labeled on-device
+  evidence, and per-step approval for flash and boot writes.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
@@ -33,6 +45,13 @@ All notable changes to this hard-fork collection are documented here.
   The Archify test harness and all CI now run on Node 26.
 
 ### Fixed
+
+- Shorten 27 skill descriptions so routing text fits Claude Code's listing
+  budget, and point Omarchy crash notifications to `omarchy-diagnose-crash`.
+
+- Route new Omarchy shell plugin authoring to Omarchy's `omarchy-make-plugin`
+  skill. Narrow `audit-omarchy-plugin` to existing-plugin marketplace audits and
+  `quickshell-development` to changing and debugging existing shell code.
 
 - Give agent-created worktrees and clones an owner, release condition and cleanup
   step: deferred cleanup when a task ends at an open PR, lock reasons with release

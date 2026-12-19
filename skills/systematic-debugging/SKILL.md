@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Diagnose reproducible bugs, test failures, build failures, performance regressions, and unexpected technical behavior by gathering evidence and tracing the failure before changing code. Use when the user asks to debug, investigate, diagnose, or fix a technical failure.
+description: "Diagnose bugs, test or build failures, regressions, and unexpected behavior by gathering evidence and tracing the cause before changing code."
 ---
 
 # Systematic debugging

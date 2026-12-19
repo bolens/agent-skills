@@ -1,6 +1,6 @@
 ---
 name: arch-update-recovery
-description: Prepare, diagnose, verify, and recover Arch-family Linux upgrades involving pacman or AUR packages, pacnew files, kernels, initramfs, Btrfs snapshots, and bootloaders. Use for system-update readiness or failed-upgrade recovery, not routine desktop customization or PKGBUILD authoring.
+description: "Prepare, verify, and recover Arch-family upgrades: pacman and AUR, pacnew files, kernels, initramfs, Btrfs snapshots, and bootloaders. Not for PKGBUILD authoring."
 ---
 
 # Arch update and recovery

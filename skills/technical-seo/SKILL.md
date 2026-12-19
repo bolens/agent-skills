@@ -1,6 +1,6 @@
 ---
 name: technical-seo
-description: Implement and verify search crawlability, rendered metadata, canonical URLs, redirects, sitemaps, structured data, and environment indexing policy for public web pages. Use for technical SEO defects or implementation, not keyword marketing, ranking promises, or a general web-quality score.
+description: "Implement and verify crawlability, metadata, canonical URLs, redirects, sitemaps, and structured data on public pages. Not for keyword marketing or a general web-quality score."
 ---
 
 # Technical SEO

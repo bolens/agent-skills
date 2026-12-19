@@ -226,7 +226,7 @@
         "url": "https://github.com/cursor/plugins",
         "branch": "main",
         "path": "pstack/skills/blast-radius",
-        "ref": "93b00b89ef425a9c1bac0d0b317dfc49c930ac99",
+        "ref": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
         "preserve_paths": [
           "agents"
         ],
@@ -510,6 +510,24 @@
       }
     },
     {
+      "name": "consumer-device-firmware",
+      "hard_fork": true,
+      "origin": {
+        "type": "local-original",
+        "ref": "local://codex/skills/consumer-device-firmware",
+        "imported_from": "${CODEX_HOME:-$HOME/.codex}/skills/consumer-device-firmware"
+      },
+      "install_targets": [
+        "${CODEX_HOME:-$HOME/.codex}/skills/consumer-device-firmware",
+        "${AGENTS_HOME:-$HOME/.agents}/skills/consumer-device-firmware",
+        "${CLAUDE_HOME:-$HOME/.claude}/skills/consumer-device-firmware"
+      ],
+      "optional_install_targets": {
+        "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/consumer-device-firmware",
+        "hermes": "${HERMES_HOME:-$HOME/.hermes}/skills/consumer-device-firmware"
+      }
+    },
+    {
       "name": "core-web-vitals",
       "hard_fork": true,
       "origin": {
@@ -586,7 +604,8 @@
         "ref": "d3d23fdddef846ebb98b52122a6ece66211c0daf",
         "local_changes": [
           "Route cross-subsystem failures through workstation-health-triage.",
-          "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant."
+          "Verify systemd-coredump and distribution identity; require matching build symbols and offer Omarchy notification muting only where its watcher is installed and relevant.",
+          "Keep a distro-generic description that defers Omarchy crash notifications to Omarchy's installed omarchy-diagnose-crash skill."
         ],
         "license": {
           "spdx": "MIT",
@@ -649,7 +668,7 @@
         "url": "https://github.com/vercel-labs/skills",
         "branch": "main",
         "path": "skills/find-skills",
-        "ref": "435076e78988e1e6ec40d00b0b1d76bdbbc5419a",
+        "ref": "97dc068369c333513f644050f39315cb745d73d4",
         "preserve_paths": [
           "SKILL.md",
           "references/usage-and-context.md"
@@ -701,7 +720,7 @@
         "url": "https://github.com/anthropics/skills",
         "branch": "main",
         "path": "skills/frontend-design",
-        "ref": "2235be7c60b551f5de82ade908fd3816455afcda",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
         "preserve_paths": [
           "SKILL.md"
         ],
@@ -833,6 +852,24 @@
       "optional_install_targets": {
         "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/internationalization",
         "hermes": "${HERMES_HOME:-$HOME/.hermes}/skills/internationalization"
+      }
+    },
+    {
+      "name": "klipper-printer-config",
+      "hard_fork": true,
+      "origin": {
+        "type": "local-original",
+        "ref": "local://codex/skills/klipper-printer-config",
+        "imported_from": "${CODEX_HOME:-$HOME/.codex}/skills/klipper-printer-config"
+      },
+      "install_targets": [
+        "${CODEX_HOME:-$HOME/.codex}/skills/klipper-printer-config",
+        "${AGENTS_HOME:-$HOME/.agents}/skills/klipper-printer-config",
+        "${CLAUDE_HOME:-$HOME/.claude}/skills/klipper-printer-config"
+      ],
+      "optional_install_targets": {
+        "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills/klipper-printer-config",
+        "hermes": "${HERMES_HOME:-$HOME/.hermes}/skills/klipper-printer-config"
       }
     },
     {

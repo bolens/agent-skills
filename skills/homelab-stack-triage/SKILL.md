@@ -1,6 +1,6 @@
 ---
 name: homelab-stack-triage
-description: Diagnose failures in self-hosted Docker Compose services across containers, dependencies, networks, reverse proxies, DNS, mounts, and host resources. Use for a degraded or unavailable homelab service; do not use for ordinary Docker development or repository-only review.
+description: "Diagnose a degraded or unavailable self-hosted Docker Compose service across containers, dependencies, networks, proxies, DNS, mounts, and host resources."
 ---
 
 # Homelab stack triage

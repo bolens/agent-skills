@@ -73,6 +73,15 @@ behavior the PR is meant to preserve. When taking over someone else's branch,
 keep their commit authorship and co-author trailers. If the repository squashes,
 carry verified contributor credit into the proposed squash message.
 
+When re-entering stale work, such as a request to catch up on an earlier
+thread, also check whether a teammate's merged change or further-along open PR
+already covers it. A borderline case defaults to continuing. A catch-up request
+alone is read-only: report the verdict with its evidence, and close, comment
+on, or force-push only with separate authority. If you close in favor of
+another open PR, leave the shared issue for that PR to close. Summarize in four
+parts: what the work is and why it still matters; PR, CI and review state; one
+to three remaining items; one recommended next step.
+
 ## When the feature is complete
 
 For local-only work, leave the committed feature intact and report its relation
