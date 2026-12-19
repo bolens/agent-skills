@@ -141,11 +141,13 @@ PR head before merging.
 
 ## Archify test coverage
 
-With Node 22 active, `make test-archify` fetches the exact `UPSTREAMS.json` audited revision into a
+With Node 26 active, `make test-archify` fetches the exact `UPSTREAMS.json` audited revision into a
 temporary workspace, replaces its entire Archify directory with this local
 fork, installs upstream's pinned pnpm privately, and installs the workspace
 dependencies. Only the fork's Simple Icons entry may change the temporary
-lockfile. It runs the generated-file and golden checks, the fork's policy tests
+lockfile. Upstream builds its canonical ZIP with Node 22's bundled zlib;
+the workspace adopts the running Node 26 and its zlib instead, so the ZIP
+reproducibility and gate tests compare builds from that toolchain. It runs the generated-file and golden checks, the fork's policy tests
 from `scripts/archify-fork-tests/`, the Code Analysis module suite at a bounded
 concurrency of four, and the complete repository Node suite. Upstream keeps its
 tests outside the packaged skill, so the parent directory supplies them along

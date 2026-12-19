@@ -105,6 +105,25 @@ def replace_exact(workspace: Path, expected: dict[str, int], old: str, new: str)
         path.write_text(content.replace(old, new))
 
 
+# Upstream pins canonical ZIP bytes to Node 22's bundled zlib. The fork tests
+# on Node 26, so the disposable workspace adopts the running toolchain as its
+# canonical one. Every reproducibility and gate test still runs against it.
+UPSTREAM_ZIP_NODE = "22"
+UPSTREAM_ZIP_ZLIB = "1.3.1-e00f703"
+
+
+def adopt_zip_toolchain(workspace: Path, node_major: str, zlib_version: str) -> None:
+    """Make the running Node/zlib the workspace's canonical ZIP toolchain."""
+    replace_exact(workspace, {"scripts/build-zip.sh": 1},
+                  f"canonical_node_major={UPSTREAM_ZIP_NODE}\n", f"canonical_node_major={node_major}\n")
+    replace_exact(workspace, {"scripts/build-zip.sh": 1, "test/release-package-gates.test.mjs": 1},
+                  UPSTREAM_ZIP_ZLIB, zlib_version)
+    replace_exact(workspace, {"test/release-package-gates.test.mjs": 1},
+                  f"const canonicalZipNodeMajor = {UPSTREAM_ZIP_NODE};", f"const canonicalZipNodeMajor = {node_major};")
+    replace_exact(workspace, {"test/release-package-gates.test.mjs": 3},
+                  f"require Node {UPSTREAM_ZIP_NODE}", f"require Node {node_major}")
+
+
 def embedded_notices(skill: Path) -> str:
     """Mirror renderers/shared/software-notices.mjs: the notice JSON in every page."""
     text = "\n\n".join(f"{name}\n{(skill / name).read_text().rstrip()}" for name in NOTICE_FILES)
@@ -177,8 +196,9 @@ def main() -> int:
     parser.add_argument("--browser", action="store_true", help="run serialized WebM, site, and browser suites")
     args = parser.parse_args()
     node_major = subprocess.check_output(["node", "-p", "process.versions.node.split('.')[0]"], text=True).strip()
-    if node_major != "22":
-        parser.error("the upstream archive test harness requires Node 22")
+    if node_major != "26":
+        parser.error("the Archify test harness requires Node 26")
+    zlib_version = subprocess.check_output(["node", "-p", "process.versions.zlib"], text=True).strip()
     upstream = json.loads((ROOT / "UPSTREAMS.json").read_text())["skills"]["archify"]
     if upstream["url"] != "https://github.com/tt-a1i/archify" or upstream["path"] != "archify":
         raise ValueError("Review the test adapter when changing Archify's source")
@@ -191,6 +211,13 @@ def main() -> int:
         run(["git", "fetch", "--depth=1", upstream["url"], upstream["audited_ref"]], workspace)
         run(["git", "checkout", "--quiet", "--detach", "FETCH_HEAD"], workspace)
         stage_skill(ROOT / "skills/archify", workspace)
+        adopt_zip_toolchain(workspace, node_major, zlib_version)
+        # This geometry test compares rendered and delivered bytes. With update
+        # checks opted in, a newer live release adds a notice to the delivered
+        # page, so its own CLI runs keep the check off.
+        replace_exact(workspace, {"test/authored-straight-routes.test.mjs": 1},
+                      "...args], { encoding: 'utf8' });",
+                      "...args], { encoding: 'utf8', env: { ...process.env, ARCHIFY_UPDATE_CHECK_DISABLED: '1' } });")
         # Upstream tests live outside the skill. Add the fork's own policy tests.
         fork_tests = []
         for test in sorted(FORK_TESTS.glob("*.test.mjs")):
@@ -213,6 +240,10 @@ def main() -> int:
             env.pop(name, None)
         upstream_env = {**env, **UPSTREAM_TEST_ENV}
         run(["pnpm", "install", "--no-frozen-lockfile", "--ignore-scripts"], workspace, env)
+        # Upstream's update checks share the caller's cache unless told otherwise.
+        cache = {"ARCHIFY_UPDATE_CACHE_DIRECTORY": str(Path(temporary) / "update-cache")}
+        env.update(cache)
+        upstream_env.update(cache)
         if args.browser:
             run(["pnpm", "run", "test:webm"], workspace, upstream_env)
             run(["pnpm", "run", "test:browser"], workspace, upstream_env)

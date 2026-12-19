@@ -141,7 +141,7 @@ for optional native installation, invocation-policy differences, and verificatio
 
 Use Python 3.10 or newer, Node.js 18 or newer for JavaScript syntax checks, Bash,
 Git, and Make for repository maintenance. Install ShellCheck for full portability
-coverage. The separate Archify suite uses Node 22, downloaded test dependencies,
+coverage. The separate Archify suite uses Node 26, downloaded test dependencies,
 and Chrome for browser checks; see [its reproduction guide](RELEASING.md#archify-test-coverage).
 Individual skills may need additional tools for their tasks.
 

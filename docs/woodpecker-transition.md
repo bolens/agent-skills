@@ -15,7 +15,7 @@ index the commands below. Isolated local checkouts use the portable Make gate;
 | `validate` | Metadata, provenance, managed files and syntax: `make check-fast`; portability: `make portability` | `portable` / `verify` |
 | `validate` | Source and workflow policy, Spec Kit integrity: `bash scripts/ci/check-policy.sh` | `repository` / `source-and-workflow-policy` |
 | `test` | Portable contracts: `make test`; client loaders: `make test-client-loaders` | `portable` / `verify` |
-| `test` | Full Archify harness: `make test-archify` with Node 22 and `ARCHIFY_CHROME` | `archify` / `verify`, after `portable` |
+| `test` | Full Archify harness: `make test-archify` with Node 26 and `ARCHIFY_CHROME` | `archify` / `verify`, after `portable` |
 | `test` | WebM/site integration: `make test-archify ARCHIFY_TEST_ARGS=--browser` | `archify` / `browser-integration` |
 | `test` | Development environment: `devenv test`; devcontainer image build | `devenv` / `devenv-test`, `devcontainer-image` |
 | `test` | macOS installation: `make test-installation` | `macos` / `installation` on mac01 |
