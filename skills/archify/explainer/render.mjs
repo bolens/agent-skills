@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-18): CodeQL hardening
+// (atomic tag-attribute matching, repeated <style> stripping, vbscript: base).
 import fs from 'node:fs';
 import { softwareNoticesHtml } from '../renderers/shared/software-notices.mjs';
 import path from 'node:path';
@@ -227,7 +229,8 @@ function previewPrefix(id) { return `preview-${id.replace(/[^A-Za-z0-9_-]/g,'-')
 // The preview sets text in page fonts and shows only the SVG, so font faces and rules that name a
 // class absent from the SVG (Viewer chrome, toolbars, cards) are dropped.
 function scopeNativeCss(styles, scope, prefix, svg = '') {
-  const css = styles.replace(/<style[^>]*>/gi,'').replace(/<\/style>/gi,'').replace(/\/\*[\s\S]*?\*\//g,'');
+  let css = styles; for (let prev; prev !== css;) { prev = css; css = css.replace(/<style[^>]*>/gi,'').replace(/<\/style>/gi,''); }
+  css = css.replace(/\/\*[\s\S]*?\*\//g,'');
   const present = new Set(svg ? [...svg.matchAll(/\bclass="([^"]*)"/g)].flatMap(match => match[1].split(/\s+/)) : []);
   const applies = value => !svg || [...value.replace(/:not\([^)]*\)/g,'').matchAll(/\.([A-Za-z_][\w-]*)/g)].every(match => present.has(match[1]));
   const defaults = []; const systemDark = []; const systemLight = [];

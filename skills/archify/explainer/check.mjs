@@ -1,5 +1,7 @@
 // Modified by the agent-skills hard fork (2026-12-17): lint-clean source
 // (error causes, unused initializers, duplicate keys, regex classes).
+// Modified by the agent-skills hard fork (2026-12-18): CodeQL hardening
+// (atomic tag-attribute matching, repeated <style> stripping, vbscript: base).
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -1779,7 +1781,7 @@ function resolveViewDocUrls(view, file, outputHint = '') {
     const cleanedBase = cleanResourceUrl(firstBaseHref);
     try {
       const candUrl = new URL(cleanedBase, docUrlNoHash);
-      if (candUrl.protocol !== 'data:' && candUrl.protocol !== 'javascript:'
+      if (candUrl.protocol !== 'data:' && candUrl.protocol !== 'javascript:' && candUrl.protocol !== 'vbscript:'
         && baseUriPolicies.every(tokens => cspBaseUriAllows(tokens, candUrl, docUrlObj))) {
         baseUrl = candUrl.href;
         hasExplicitBase = true;

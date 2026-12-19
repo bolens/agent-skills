@@ -1,9 +1,13 @@
 // Modified by the agent-skills hard fork (2026-12-17): lint-clean source
 // (error causes, unused initializers, duplicate keys, regex classes).
+// Modified by the agent-skills hard fork (2026-12-18): CodeQL hardening
+// (atomic tag-attribute matching, repeated <style> stripping, vbscript: base).
 // Consume comments and CDATA as whole tokens, including any tag-like prose.
+// Each attribute item is matched atomically (lookahead plus backreference) so
+// a long run of ="" cannot backtrack exponentially.
 // A quote opens a quoted attribute value only right after '='; a quote in
 // an unquoted value (for example data-note=it's) is literal text.
-export const SVG_TAG_TOKEN = /<!--[\s\S]*?(?:-->|$)|<!\[CDATA\[[\s\S]*?(?:\]\]>|$)|<(\/?)([A-Za-z][\w:-]*)(?=[\s/>])(?:=\s*"[^"]*"|=\s*'[^']*'|[^>"']|["'])*>/g;
+export const SVG_TAG_TOKEN = /<!--[\s\S]*?(?:-->|$)|<!\[CDATA\[[\s\S]*?(?:\]\]>|$)|<(\/?)([A-Za-z][\w:-]*)(?=[\s/>])(?:(?=(=\s*"[^"]*"|=\s*'[^']*'|[^>"']|["']))\3)*>/g;
 
 const SVG_ATTRIBUTE = /([^ \t\n\f\r/>][^ \t\n\f\r/=>]*)(?:[ \t\n\f\r]*=[ \t\n\f\r]*(?:"([^"]*)"|'([^']*)'|([^ \t\n\f\r>]*)))?/g;
 const SVG_NUMBER = /[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/;
