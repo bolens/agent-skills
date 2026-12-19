@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Build or improve reusable web design tokens, themes, component variants, and component-state coverage using the repository's CSS/Tailwind, headless UI, shadcn/ui, or Storybook conventions. Use for shared UI consistency and component-system work, not an isolated page restyle or a broad accessibility audit.
+description: "Build or improve shared web design tokens, themes, and component variants and states in the repository's CSS, Tailwind, shadcn/ui, or Storybook setup. Not for a one-page restyle."
 ---
 
 # Design system

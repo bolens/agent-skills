@@ -1,6 +1,6 @@
 ---
 name: media-preservation
-description: Process and verify audio, image, video, and archive collections with repository-native utilities and explicit preservation contracts. Use for archival conversion, packaging, extraction, or utility development in these workflows, not generic image generation or browser recordings.
+description: "Process and verify audio, image, video, and archive collections with repository-native utilities and explicit preservation contracts for conversion, packaging, or extraction."
 ---
 
 # Media preservation

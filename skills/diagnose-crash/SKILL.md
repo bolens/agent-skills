@@ -1,11 +1,6 @@
 ---
 name: diagnose-crash
-description: >
-  Diagnose why a program crashed on a Linux machine, from a systemd-coredump core dump,
-  on Arch, CachyOS, NixOS, or Omarchy. Use when a process has segfaulted, aborted, or
-  otherwise dumped core, or when asked why an application crashed or keeps crashing.
-  Triggers: crash, segfault, SIGSEGV, SIGABRT, core dump, coredumpctl, backtrace
-  symbolization. Reporting a confirmed Omarchy bug upstream follows omarchy-contribute.
+description: "Diagnose why a program crashed from its systemd-coredump core dump on Arch, CachyOS, NixOS, or Omarchy: segfaults, aborts, SIGSEGV, coredumpctl, \"X keeps crashing\". Omarchy's own crash notification uses omarchy-diagnose-crash; confirmed Omarchy bugs go to omarchy-contribute."
 ---
 
 # Diagnosing a Crash

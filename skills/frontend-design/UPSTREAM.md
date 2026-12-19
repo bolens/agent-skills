@@ -8,11 +8,11 @@ Tracked branch: `main`
 
 Original path: `skills/frontend-design`
 
-Last audited reference: `2235be7c60b551f5de82ade908fd3816455afcda`
+Last audited reference: `c82f95bc9d46711013adb11f692bcd915f559ce0`
 
 Upstream license: [Apache-2.0](LICENSE.txt)
 
-License source: [skills/frontend-design/LICENSE.txt](https://github.com/anthropics/skills/blob/2235be7c60b551f5de82ade908fd3816455afcda/skills/frontend-design/LICENSE.txt)
+License source: [skills/frontend-design/LICENSE.txt](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt)
 
 Preserve during imports: `SKILL.md`
 

@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Clarify a repository's domain concepts, terminology, ownership, invariants, context boundaries, glossary, and architectural decisions. Use when the user asks to model a domain, reconcile terminology, create or update CONTEXT.md, map contexts, or record an ADR.
+description: "Clarify a repository's domain terms, ownership, invariants, and context boundaries, and create or update CONTEXT.md, glossaries, or ADRs."
 ---
 
 # Domain Modeling

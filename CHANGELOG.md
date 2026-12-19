@@ -13,11 +13,30 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Re-entry guidance for stale work in Git freshness, adapted from tstack's
+  catch-up without its implicit close and force-push authority.
+
+- Add Klipper printer configuration guidance for live-versus-backup comparison,
+  hardware-safe edits, calibration evidence, and staged restores with an explicit
+  authority ladder for physical printer actions.
+
+- Add consumer-device-firmware for jailbroken device work and read-only firmware
+  research: exact model and firmware gating, preserved stock boot and recovery
+  paths, backups before writes, staged opt-in startup, labeled on-device
+  evidence, and per-step approval for flash and boot writes.
+
 - Add internationalization guidance for messages, locale data, RTL, Unicode input,
   and deterministic verification. Connect content clarity, privacy, recovery, and
   authoritative standards references to their existing workflows.
 
 ### Fixed
+
+- Shorten 27 skill descriptions so routing text fits Claude Code's listing
+  budget, and point Omarchy crash notifications to `omarchy-diagnose-crash`.
+
+- Route new Omarchy shell plugin authoring to Omarchy's `omarchy-make-plugin`
+  skill. Narrow `audit-omarchy-plugin` to existing-plugin marketplace audits and
+  `quickshell-development` to changing and debugging existing shell code.
 
 - Give agent-created worktrees and clones an owner, release condition and cleanup
   step: deferred cleanup when a task ends at an open PR, lock reasons with release
@@ -173,6 +192,10 @@ All notable changes to this hard-fork collection are documented here.
   `omacom/omarchy` `omarchy-diagnose-crash`. Route confirmed Omarchy bugs to
   `omarchy-contribute` instead of the removed `reporting.md`, and scope the
   description to Linux hosts generally so it is distinct from Omarchy's own skill.
+- Import Omarchy `quattro` at `55b6d956f` into `omarchy`: apps, shell, and system
+  guides, config backup and undo, desktop verification, Lua Hyprland bindings, and
+  the systemd user session. Route new themes, plugins, apps, games, and upstream
+  reports to Omarchy's own skills, and track the `omacom/omarchy` URL.
 
 - Align commit messages and PR titles with Conventional Commits, and release
   version selection with SemVer across authoring, validation, and delivery skills.

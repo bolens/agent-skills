@@ -1,11 +1,11 @@
 ---
 name: audit-omarchy-plugin
-description: Audit Omarchy plugins for marketplace submission, approval, updates, or release. Excludes end-user installation and desktop configuration.
+description: Audit existing Omarchy plugins for marketplace submission, approval, updates, or release. Excludes writing new plugins, end-user installation, and desktop configuration.
 ---
 
 # Audit an Omarchy plugin
 
-Default to a read-only audit. A readiness request does not authorize fixes, pushes, releases, marketplace issues, or approval-label actions.
+Default to a read-only audit. This skill reviews an existing plugin repository; making a new plugin belongs to Omarchy's installed `omarchy-make-plugin` skill. A readiness request does not authorize fixes, pushes, releases, marketplace issues, or approval-label actions.
 
 ## Establish the candidate
 
@@ -45,7 +45,7 @@ Require behavioral regression coverage for each material risk. For asynchronous 
 
 Run graphical QML tests against a real Wayland session when the repository requires them. Report environmental skips separately from passing tests.
 
-When implementation fixes are requested, use [quickshell-development](../quickshell-development/SKILL.md) for QML ownership, reactive state, and helper lifecycle work. Keep this audit read-only until fixes are authorized.
+When implementation fixes are requested, use [quickshell-development](../quickshell-development/SKILL.md) for QML ownership, reactive state, and helper lifecycle work, and `omarchy-make-plugin` for Omarchy's plugin conventions (manifest, theme, translations, motion, `omarchy agent look plugin`). Keep this audit read-only until fixes are authorized.
 
 ## Report
 

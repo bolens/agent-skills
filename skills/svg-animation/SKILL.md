@@ -1,6 +1,6 @@
 ---
 name: svg-animation
-description: Design, implement, diagnose, and verify animated SVG graphics for websites and interfaces. Use when motion changes SVG geometry, transforms, paths, masks, strokes, icons, diagrams, or illustrations; do not use for animation that contains no SVG.
+description: "Design, implement, and debug animated SVG paths, transforms, masks, and strokes for web interfaces. Use web-animation for motion without SVG."
 ---
 
 # SVG Animation
