@@ -19,15 +19,18 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Changed
 
-- Upgrade the Archify fork to upstream 3.3.5 (`694919b8`), adding ERD, class,
+- Upgrade the Archify fork to upstream 3.4.0 (`50e924bc`), adding ERD, class,
   tree, timeline, and waterfall diagrams, Story playback and video, Code
-  Analysis, PR change diagrams, and one-page Explainers. Archify is now
+  Analysis with Kotlin support, PR change diagrams, one-page Explainers,
+  offline Direct Edit, hand-drawn presets with the bundled Excalifont, and
+  `.pptx`/`.excalidraw` export. Archify is now
   Apache-2.0 with its historical MIT grants; the fork ships `LICENSE`, `NOTICE`,
   and `LICENSE-MIT` and lists the newly bundled Code Analysis dependencies in its
   third-party notices. The description stays narrow, deliveries make no update
   check and add no update notice to pages unless explicitly enabled, the pinned
   GitHub Pages update manifest is kept, and agents ask before writing an
   explainer mode line to global rules files or publishing with `pr attach`.
+  The Archify test harness and all CI now run on Node 26.
 
 ### Fixed
 

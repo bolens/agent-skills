@@ -1,3 +1,5 @@
+// Modified by the agent-skills hard fork (2026-12-18): pin the digest of the
+// lint-clean fork render-waterfall.mjs entry point.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -20,7 +22,7 @@ const entryHashes = new Map([
   ['renderers/sequence/render-sequence.mjs', '82f03991f0a3e7f2bbcba0a4469acc6d9c1fbf185b65d964f59c4e85fec56125'],
   ['renderers/timeline/render-timeline.mjs', '374e69816ba9940d50c3541c18e678e87cfc8442a6426f68038537c6c0ffb20b'],
   ['renderers/tree/render-tree.mjs', '7b84bc14278840525536cb8aeb6787bfd1276423abae01b55ede3a236ffa1131'],
-  ['renderers/waterfall/render-waterfall.mjs', '4da27a121823900b05d5f79fe2505694f72c24ceda207ae9eb4af36dd1c7ddde'],
+  ['renderers/waterfall/render-waterfall.mjs', 'a315bb393e358a0d46e85733a072d3eef5d53d6cf13c6d76e9aed59ee13050a8'],
   ['renderers/workflow/render-workflow.mjs', 'f323f331256fd35e2de7f69c86dcd3347e4022b9703d90cdaf4a82394410c5af'],
 ].map(([relative, hash]) => [path.join(root, relative), hash]));
 

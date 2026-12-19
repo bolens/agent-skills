@@ -1,6 +1,6 @@
 ---
 name: archify
-description: Create validated, interactive standalone HTML diagrams. Use when mapping architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline, or waterfall views from requirements, repository evidence, or Mermaid.
+description: Create validated, interactive standalone HTML diagrams with image, SVG, and WebM video export. Use when mapping architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline, or waterfall views from requirements, repository evidence, or Mermaid. Not for dashboards.
 license: Apache-2.0
 metadata:
   version: "3.4"
@@ -8,7 +8,6 @@ metadata:
 ---
 
 # Archify
-
 This hard fork modifies upstream Archify; see [UPSTREAM.md](UPSTREAM.md). Keep [LICENSE](LICENSE), [NOTICE](NOTICE), [LICENSE-MIT](LICENSE-MIT), and applicable [third-party notices](THIRD_PARTY_NOTICES.md) with distributed artifacts. Before selecting brand marks, check the intended use against their individual terms in [brand marks](references/brand-marks.md).
 
 **Composition & substance.** Show a complete behavior within the requested scope. Put the decisive guard or failure path and outcome on canvas. Distinguish roles with semantic types and clarify ambiguous nodes with short `sublabel`s. Keep citations and Focus `detail`. Consider 1–3 reader `cards` when a verified exception, constraint, timing caveat or interpretation helps.
