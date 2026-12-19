@@ -130,6 +130,7 @@ def rebind_embedded_notices(workspace: Path, old: str, new: str) -> None:
     if old not in sentinel.read_text():
         raise ValueError("Upstream embedded notices changed; review the adapter")
     digests = {}
+    sizes = {}
     for path in sorted(workspace.glob("**/*.html")):
         if "archify" in path.relative_to(workspace).parts[:1] or "node_modules" in path.parts:
             continue
@@ -137,10 +138,12 @@ def rebind_embedded_notices(workspace: Path, old: str, new: str) -> None:
         if old not in content:
             continue
         before = hashlib.sha256(content.encode()).hexdigest()
+        before_bytes = len(content.encode())
         # Comparison pages also embed whole Viewer documents in srcdoc attributes.
         content = content.replace(old, new).replace(attribute_escape(old), attribute_escape(new))
         path.write_text(content)
         digests[before] = hashlib.sha256(content.encode()).hexdigest()
+        sizes[before] = (before_bytes, len(content.encode()))
         # A delivery receipt beside the page binds its bytes; rebind it too.
         receipt = path.with_suffix(".receipt.json")
         if receipt.exists():
@@ -160,6 +163,11 @@ def rebind_embedded_notices(workspace: Path, old: str, new: str) -> None:
         content = path.read_text()
         updated = content
         for before, after in digests.items():
+            # Manifests record each page's size beside its digest; when the
+            # fork's notices change the page length, follow that byte count too.
+            old_bytes, new_bytes = sizes[before]
+            updated = re.sub(rf'("artifactBytes":\s*){old_bytes}(,\s*"artifactSha256":\s*"){before}"',
+                             rf'\g<1>{new_bytes}\g<2>{before}"', updated)
             updated = updated.replace(before, after)
             # Gallery receipts display a 12-character prefix after the full title.
             updated = updated.replace(f'{after}">{before[:12]}<', f'{after}">{after[:12]}<')
