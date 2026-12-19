@@ -1,6 +1,6 @@
 ---
 name: forms-and-data-state
-description: Implement and debug web form submission, validation, async reads and mutations, autosave, optimistic updates, conflict recovery, and unsaved-work handling. Use when correctness depends on request ordering or draft/server state, not for a form's visual styling alone.
+description: "Implement and debug form submission, validation, async mutations, autosave, optimistic updates, and unsaved-work handling where request ordering or draft state matters."
 ---
 
 # Forms and data state

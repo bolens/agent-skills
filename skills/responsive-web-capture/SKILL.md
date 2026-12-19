@@ -1,6 +1,6 @@
 ---
 name: responsive-web-capture
-description: Capture and visually verify local or preview web frontends across reproducible responsive viewport matrices. Use for before/after UI evidence, orientation audits, breakpoint regression checks, and cross-size visual QA; do not use for general web research or production mutations.
+description: "Capture and compare local or preview web UIs across reproducible viewport matrices for before/after, breakpoint, and orientation checks."
 ---
 
 # Responsive Web Capture

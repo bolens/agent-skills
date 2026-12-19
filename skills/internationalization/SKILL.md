@@ -1,6 +1,6 @@
 ---
 name: internationalization
-description: Implement and verify locale-dependent application behavior, message catalogs, regional formatting, Unicode input, and right-to-left interfaces. Use for i18n/l10n implementation or defects, not translation-only copy requests or localized SEO alone.
+description: "Implement and verify i18n and l10n: message catalogs, locale formatting, Unicode input, and right-to-left layouts. Not for translation-only copy or localized SEO."
 ---
 
 # Internationalization

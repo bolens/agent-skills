@@ -8,11 +8,11 @@ Tracked branch: `main`
 
 Original path: `pstack/skills/blast-radius`
 
-Last audited reference: `93b00b89ef425a9c1bac0d0b317dfc49c930ac99`
+Last audited reference: `21fd23b108e61ccfbc99f48a07a3168dbec8e052`
 
 Upstream license: [MIT](LICENSE)
 
-License source: [pstack/LICENSE](https://github.com/cursor/plugins/blob/93b00b89ef425a9c1bac0d0b317dfc49c930ac99/pstack/LICENSE)
+License source: [pstack/LICENSE](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/LICENSE)
 
 Preserve during imports: `agents`
 

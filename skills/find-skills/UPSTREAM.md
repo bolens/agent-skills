@@ -8,11 +8,11 @@ Tracked branch: `main`
 
 Original path: `skills/find-skills`
 
-Last audited reference: `435076e78988e1e6ec40d00b0b1d76bdbbc5419a`
+Last audited reference: `97dc068369c333513f644050f39315cb745d73d4`
 
 Upstream license: [MIT](LICENSE)
 
-License source: [LICENSE](https://github.com/vercel-labs/skills/blob/435076e78988e1e6ec40d00b0b1d76bdbbc5419a/LICENSE)
+License source: [LICENSE](https://github.com/vercel-labs/skills/blob/97dc068369c333513f644050f39315cb745d73d4/LICENSE)
 
 Preserve during imports: `SKILL.md`, `references/usage-and-context.md`
 

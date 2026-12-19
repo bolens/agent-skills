@@ -47,4 +47,5 @@ The 2026-09-06 legacy extension adds [all 62 skill capabilities](006-retrospecti
 - [016: Evaluate agent workflows](016-evaluate-agent-workflows/spec.md)
 
 - [017: Klipper printer configuration](017-klipper-printer-config/spec.md)
+
 - [018: Consumer device firmware](018-consumer-device-firmware/spec.md)

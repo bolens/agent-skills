@@ -1,6 +1,6 @@
 ---
 name: homelab-stack-maintenance
-description: Add or change self-hosted Compose stack definitions while keeping environment examples, preparation, metadata, ingress, and generated documentation consistent. Use for homelab repository maintenance, not live incident diagnosis, image-only updates, or ordinary application Docker development.
+description: "Add or change self-hosted Compose stack definitions while keeping environment examples, ingress, metadata, and generated docs consistent. Not for live incident triage."
 ---
 
 # Homelab stack maintenance

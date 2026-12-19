@@ -13,6 +13,9 @@ All notable changes to this hard-fork collection are documented here.
 
 ### Added
 
+- Re-entry guidance for stale work in Git freshness, adapted from tstack's
+  catch-up without its implicit close and force-push authority.
+
 - Add Klipper printer configuration guidance for live-versus-backup comparison,
   hardware-safe edits, calibration evidence, and staged restores with an explicit
   authority ladder for physical printer actions.
@@ -27,6 +30,9 @@ All notable changes to this hard-fork collection are documented here.
   authoritative standards references to their existing workflows.
 
 ### Fixed
+
+- Shorten 27 skill descriptions so routing text fits Claude Code's listing
+  budget, and point Omarchy crash notifications to `omarchy-diagnose-crash`.
 
 - Route new Omarchy shell plugin authoring to Omarchy's `omarchy-make-plugin`
   skill. Narrow `audit-omarchy-plugin` to existing-plugin marketplace audits and

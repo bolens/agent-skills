@@ -1,6 +1,6 @@
 ---
 name: resolving-merge-conflicts
-description: Diagnose and resolve an in-progress Git merge, rebase, cherry-pick, or revert conflict while preserving both sides' intent and unrelated work. Use when the user asks to inspect or resolve Git conflict markers or an interrupted integration operation.
+description: "Resolve an in-progress Git merge, rebase, cherry-pick, or revert conflict while preserving both sides' intent and unrelated work."
 ---
 
 # Resolve Git Conflicts

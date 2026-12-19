@@ -1,6 +1,6 @@
 ---
 name: web-security
-description: Audit and repair web application authentication, authorization, sessions, CSRF, XSS, uploads, privacy-sensitive data flows, and browser/server trust boundaries using repository evidence and scoped tests. Use for defensive application-security work or a concrete trust-boundary defect, not secret scanning alone or unsolicited external penetration testing.
+description: "Audit and fix web app authentication, authorization, sessions, CSRF, XSS, uploads, and trust boundaries with repository evidence. Not for secret scanning or external pentesting."
 ---
 
 # Web security
