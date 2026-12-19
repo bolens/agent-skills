@@ -83,9 +83,10 @@ class ClientLoaderRunner(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
             marker = home / 'pid'
-            code = "import os,time,pathlib; pathlib.Path('pid').write_text(str(os.getpid())); time.sleep(30)"
+            code = "import os,time,pathlib; pathlib.Path('pid').write_text(str(os.getpid())); time.sleep(60)"
+            # Leave a loaded runner time to start Python and write the marker.
             with self.assertRaises(subprocess.TimeoutExpired):
-                runner.run([sys.executable, '-c', code], home, dict(os.environ), timeout=1)
+                runner.run([sys.executable, '-c', code], home, dict(os.environ), timeout=5)
             pid = int(marker.read_text())
             with self.assertRaises(ProcessLookupError):
                 os.kill(pid, 0)
